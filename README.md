@@ -30,20 +30,9 @@ Profile and experience facts live in the DATA block. Page-specific narratives an
 
 ## Résumé downloads
 
-The Product Manager résumé is `Olamide-Olanipekun-Product-Manager.pdf`, a two-page, ATS-readable PDF.
-It retains the full May 2022-Dec 2023 Limitless Prop Firm employer span and does not add the Community
-& Customer support specialist as a separate PM résumé role.
+The Product Manager résumé is `Olamide-Olanipekun-Product-Manager.pdf`, a two-page, ATS-readable PDF based on the refined résumé uploaded 11 December 2026 and reconciled with the latest product status. It includes YNX, Dextopus, Deserialise.xyz, Debonk Bot, Limitless Prop Firm and Betboom, plus FortaFlow, SYNODOS and SPATIUM product work. Deserialise volume is stated as **$30M+ in roughly six months (team outcome)**, alongside the 40% activation improvement and 30% YNX workflow-bottleneck reduction. The PM version keeps Limitless as one Product Manager & Growth Operations Lead entry with the full employer span and does not split out the concurrent community-support position.
 
-The standalone Community Management résumé is `Olamide_Olanipekun_Community_Management_Resume.pdf`,
-a two-page A4, ATS-readable PDF. It includes YNX, Deserialize, both concurrent Limitless positions with
-their separate LinkedIn dates, Gotabit, and Betboom, plus community skills, tools, selected Web3 projects,
-and education. Its reproducible ReportLab source is `tools/build-community-resume.py`. Both résumé PDFs use larger principal text (10.0 pt body and bullets, with summaries at 10.5 pt or above),
-flow role content naturally across page breaks, and remain exactly two A4 pages. The validators enforce
-page count, A4 dimensions, extractable text, minimum principal type size, and first-page content flow.
-GitHub Actions validates both generated PDFs, then publishes changed binaries through a separate
-post-validation job on trusted pushes to `main`; pull-request validation remains read-only. The Résumé page links
-directly to both PDFs; `community-resume.html` remains available as a browser-based, print-ready
-alternative. The two résumé documents are intentionally distinct.
+The standalone Community Manager & Customer Support résumé is `Olamide_Olanipekun_Community_Management_Resume.pdf`, a two-page A4, ATS-readable PDF. It includes YNX community ownership and moderator/talent sourcing; Deserialise.xyz Eclipse-launch go-to-market with Asia as the largest user region and **$30M+ team volume**; both concurrent Limitless positions with their separate dates; Gotabit; and Betboom's approximately 50,000-member audience and 5–7-minute response range. Its reproducible ReportLab source is `tools/build-community-resume.py`. Both PDFs keep principal body text at 10 pt or above, and their validators enforce two-page count, A4 dimensions, extractable text, working links, required facts, and exclusion of personal email/home-location details. GitHub Actions validates both generated PDFs and publishes changed binaries through a separate post-validation job on trusted pushes to `main`; pull-request validation remains read-only. `community-resume.html` embeds the same PDF rather than maintaining a second, divergent HTML résumé.
 
 ## Editing the content
 
