@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly build the two-page Community Management résumé PDF."""
+"""Build the two-page Community Manager and Customer Support résumé, refreshed 2026-12-14."""
 from __future__ import annotations
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, HRFlowable
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, HRFlowable, PageBreak
 
 rl_config.invariant = 1
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,99 +98,111 @@ doc = SimpleDocTemplate(
 )
 story = []
 
-# Page 1: identity, summary, capabilities and latest roles.
 story.append(p("OLAMIDE OLANIPEKUN", "Name"))
-story.append(p("WEB3 COMMUNITY MANAGER  |  GROWTH, SUPPORT &amp; OPERATIONS", "Headline"))
+story.append(p("WEB3 COMMUNITY MANAGER  |  CUSTOMER SUPPORT &amp; CX  |  GROWTH &amp; OPERATIONS", "Headline"))
 story.append(p(
-    'flux.fx05@gmail.com  |  '
     '<link href="https://www.linkedin.com/in/olanipekun-olamide-flux-939a34235/" color="#A96512">LinkedIn</link>  |  '
     '<link href="https://olamide-olanipekun.vercel.app/#/" color="#A96512">Portfolio</link>  |  '
     '<link href="https://github.com/Flux-web3" color="#A96512">GitHub</link>  |  '
-    '<link href="https://t.me/king_flux" color="#A96512">Telegram</link>  |  Remote / Hybrid', "Contact"))
+    '<link href="https://t.me/king_flux" color="#A96512">Telegram</link>', "Contact"))
 
 story.extend(section("Professional Summary"))
 story.append(p(
-    "Web3 community and customer experience operator with <b>7+ years</b> across product, operations, marketing, growth, community management, and customer support, with blockchain and cryptocurrency ecosystem knowledge. At <b>Betboom</b>, built Discord and Telegram communities from scratch for approximately <b>50,000 members</b>, with typical <b>5–7-minute</b> responses. At <b>Limitless Prop Firm</b>, supported a <b>5,000+ member</b> community, led a <b>six-person Discord/Telegram team</b> and a separate <b>two-person website support team</b>, and maintained <b>5–15-minute</b> Zendesk response times across two concurrent roles. At <b>YNX</b>, built and owned the community from scratch, then sourced moderators, marketing talent, and developers.", "Summary"))
+    "Web3 community and customer-experience operator with <b>7+ years</b> across community, support, growth and operations. "
+    "Builds and moderates Discord/Telegram communities, leads community and support teams, runs Zendesk workflows, and turns "
+    "member feedback into service improvements. Supported audiences of <b>50,000</b> and <b>5,000+</b> members, with "
+    "<b>5-7-minute</b> and <b>5-15-minute</b> response ranges.", "Summary"))
+
+metrics = Table([[
+    p("<b>~50K</b><br/><font color='#5D6870'>Betboom community audience</font>"),
+    p("<b>5K+</b><br/><font color='#5D6870'>Limitless members</font>"),
+    p("<b>6 + 2</b><br/><font color='#5D6870'>community and support teams</font>"),
+    p("<b>5-15 min</b><br/><font color='#5D6870'>Limitless support responses</font>")
+]], colWidths=[45*mm,45*mm,45*mm,45*mm])
+metrics.setStyle(TableStyle([
+    ("BACKGROUND",(0,0),(-1,-1),WASH),("BOX",(0,0),(-1,-1),0.45,LINE),
+    ("INNERGRID",(0,0),(-1,-1),0.35,LINE),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+    ("ALIGN",(0,0),(-1,-1),"CENTER"),("LEFTPADDING",(0,0),(-1,-1),5),
+    ("RIGHTPADDING",(0,0),(-1,-1),5),("TOPPADDING",(0,0),(-1,-1),5),
+    ("BOTTOMPADDING",(0,0),(-1,-1),5)
+]))
+story.append(metrics)
 
 story.extend(section("Core Skills"))
 skills = [
-    ("Community Management", "Community strategy and operations; community building and growth; onboarding; moderation and member conduct; moderator management; member engagement and retention; community communications; campaigns, giveaways, AMAs and events; Discord and Telegram; team coordination."),
-    ("Customer Support &amp; CX", "Customer support; customer experience; Zendesk implementation; ticketing workflows; issue triage and escalation; SLAs and response-time management; support team leadership; SOPs, documentation and knowledge bases."),
-    ("Automation &amp; Social Media", "Bot configuration; automation and auto-responses; X/Twitter and LinkedIn management; content coordination and publishing; social scheduling."),
-    ("Analytics, Growth &amp; Product", "Growth marketing; KOL and influencer outreach; partnership coordination; community analytics and reporting; KPI monitoring; user feedback; product feedback loops; stakeholder communication; operational process improvement."),
-    ("Web3 &amp; Crypto", "Web3 industry knowledge; blockchain and cryptocurrency communities; crypto product and trading ecosystem familiarity."),
+    ("Community Management", "Community strategy and growth; Discord and Telegram; member onboarding; moderation and member conduct; moderator sourcing and coordination; engagement campaigns, AMAs and events; retention and feedback loops."),
+    ("Customer Support &amp; CX", "Zendesk ticketing; support triage and escalation; response-time management; support team leadership; customer communications; SOPs, documentation and issue resolution."),
+    ("Growth &amp; Go-to-Market", "Campaign coordination; product messaging; ecosystem engagement; launch positioning; Asia-focused user acquisition; partnerships and KOL/influencer coordination."),
+    ("Operations &amp; Reporting", "Community analytics; weekly reporting; stakeholder communication; process improvement; bot configuration; automation; cross-functional coordination.")
 ]
-rows = []
-full_width_skill_row = None
-for i in range(0, len(skills), 2):
-    left = skills[i]
-    right = skills[i + 1] if i + 1 < len(skills) else ("", "")
-    left_cell = [p(left[0], "SkillTitle"), p(left[1], "SkillText")]
-    right_cell = [p(right[0], "SkillTitle"), p(right[1], "SkillText")] if right[0] else ""
-    rows.append([left_cell, right_cell])
-    if not right[0]:
-        full_width_skill_row = len(rows) - 1
-skill_table = Table(rows, colWidths=[92 * mm, 92 * mm], hAlign="LEFT")
-skill_table_styles = [
-    ("VALIGN", (0, 0), (-1, -1), "TOP"), ("BACKGROUND", (0, 0), (-1, -1), WASH),
-    ("BOX", (0, 0), (-1, -1), 0.45, LINE), ("INNERGRID", (0, 0), (-1, -1), 0.35, LINE),
-    ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-    ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-]
-if full_width_skill_row is not None:
-    skill_table_styles.append(("SPAN", (0, full_width_skill_row), (1, full_width_skill_row)))
-skill_table.setStyle(TableStyle(skill_table_styles))
+rows=[]
+for i in range(0,len(skills),2):
+    left=skills[i]; right=skills[i+1]
+    rows.append([[p(left[0],"SkillTitle"),p(left[1],"SkillText")],
+                 [p(right[0],"SkillTitle"),p(right[1],"SkillText")]])
+skill_table=Table(rows,colWidths=[92*mm,92*mm],hAlign="LEFT")
+skill_table.setStyle(TableStyle([
+    ("VALIGN",(0,0),(-1,-1),"TOP"),("BACKGROUND",(0,0),(-1,-1),WASH),
+    ("BOX",(0,0),(-1,-1),0.45,LINE),("INNERGRID",(0,0),(-1,-1),0.35,LINE),
+    ("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),
+    ("TOPPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),4)
+]))
 story.append(skill_table)
 
 story.extend(section("Professional Experience"))
-story.extend(role("Product Manager | Growth Lead", "YNX", "Apr 2025 – May 2026",
-    "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch, then sourced moderators, marketing talent, and developers for operations, growth, and product delivery.", [
-        "Built and launched an MVP and managed its product lifecycle, coordinating delivery with engineering and cross-functional teams.",
-        "Sourced moderators to support community moderation, and sourced marketing talent and developers to support growth initiatives and product delivery.",
+story.extend(role("Product Manager & Growth Lead", "YNX", "Apr 2025 - May 2026",
+    "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch.",
+    [
+        "Built and owned the community from the ground up, shaping member engagement and feedback loops alongside product and growth work.",
+        "Sourced moderators to support community operations, and sourced marketing talent and developers for growth initiatives and product delivery.",
+        "Worked with founders and cross-functional contributors on product direction, launch readiness and operational priorities."
     ]))
-story.extend(role("Product Manager", "Deserialize", "Apr 2024 – May 2025",
-    "Worked across product and ecosystem operations for a Web3 swap aggregator focused on best-price routing, using user feedback and operational insights to inform product improvements.", [
-        "Supported discovery, prioritisation, delivery, and product improvement across the swap aggregator.",
-        "Used user behaviour, operational feedback, and recurring customer needs to identify friction and inform product decisions.",
+story.extend(role("Product Manager & Growth Operations Lead", "Deserialise.xyz", "Apr 2024 - May 2025",
+    "Supported product and ecosystem operations for a best-price Web3 swap aggregator. Initial go-to-market focused on Asia, which became the product's largest user region.",
+    [
+        "Supported go-to-market positioning around the <b>Eclipse chain launch</b> and early ecosystem engagement, targeting Asian users.",
+        "The wider team processed <b>$30M+ in platform volume in roughly six months</b>; this is a team outcome, not an individual attribution.",
+        "Contributed to a reported <b>40% activation improvement</b> through onboarding and engagement work, and used user feedback to inform product improvements."
     ]))
+story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "Sep 2022 - Dec 2023",
+    "Led growth-focused product and operational initiatives alongside the separate, concurrent community and customer-support role.",
+    []))
 
-# Earlier roles and supporting information continue through natural pagination.
-# No forced page break: use remaining first-page space before flowing to page two.
-story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "Sep 2022 – Dec 2023",
-    "", [
-        "Led growth-focused product initiatives using user/community feedback to improve engagement, activation, retention, and operations; coordinated campaigns and partnerships.",
+story.append(PageBreak())
+
+story.extend(section("Professional Experience (Continued)"))
+story.extend(role("Community & Customer Support Specialist", "Limitless Prop Firm", "May 2022 - Dec 2023",
+    "Owned day-to-day community operations and customer-support workflows alongside the concurrent product and growth role.",
+    [
+        "Built and managed Discord and Telegram communities from scratch, growing the community beyond <b>5,000 members</b> through onboarding, moderation, announcements and engagement campaigns.",
+        "Led a <b>six-person Discord and Telegram team</b>, coordinating responsibilities, moderation standards and member engagement.",
+        "Coordinated a separate <b>two-person website support team</b> and introduced Zendesk ticketing, triage and escalation workflows, maintaining approximately <b>5-15-minute response times</b>.",
+        "Configured Discord moderation, security, ticketing and alert bots, and tailored Telegram automation; surfaced recurring user feedback and support issues to product and operations stakeholders."
     ]))
-story.extend(role("Community & Customer support specialist", "Limitless Prop Firm", "May 2022 – Dec 2023",
-    "Owned community operations and customer support workflows alongside the concurrent product and growth role.", [
-        "Built and managed Discord and Telegram communities from scratch, growing the community beyond <b>5,000 members</b>.",
-        "Led a <b>six-person Discord and Telegram team</b>; developed community infrastructure, customised Telegram bots, Discord bots, engagement systems, and operational workflows.",
-        "Coordinated a separate <b>two-person website support team</b> and improved support operations using Zendesk, maintaining response times of approximately <b>5–15 minutes</b>.",
-        "Coordinated community engagement, moderation, announcements, and member feedback to inform product and operational improvements.",
+story.extend(role("Community Manager", "Gotabit", "Feb 2021 - Oct 2022",
+    "Managed community operations, customer support, content coordination and engagement, acting as a communication link between users and the technical team.",
+    [
+        "Managed community communications and social content, keeping members informed about project updates and activities.",
+        "Handled community enquiries and customer support, coordinating technical issues with the technical team.",
+        "Programmed and configured community bots to automate workflows; welcomed users, hosted AMAs and events, and enforced community guidelines.",
+        "Prepared weekly reports covering activity, engagement, user feedback and outstanding issues."
     ]))
-story.extend(role("Community Manager", "Gotabit", "Feb 2021 – Oct 2022",
-    "Managed community operations, customer support, content coordination, and engagement initiatives, acting as a communication link between users and the technical team.", [
-        "Created and published community content across social media, keeping members informed about project updates and activities.",
-        "Managed community enquiries and customer support, providing guidance and coordinating technical issues with the technical team.",
-        "Programmed customised and general-purpose community bots to automate processes and support community operations.",
-        "Welcomed and onboarded new users, hosted AMA sessions, organised community events, and enforced community guidelines fairly.",
-        "Prepared weekly progress reports covering community activities, engagement, feedback, and outstanding issues.",
-    ]))
-story.extend(role("Community Management & Growth Contributor", "Betboom", "Jan 2020 – Sep 2021",
-    "Created Discord and Telegram communities from scratch and supported their ongoing management for a community of approximately <b>50,000 members</b>.", [
-        "Managed member enquiries and customer support, maintaining typical response times of approximately <b>5–7 minutes</b>.",
-        "Handled member onboarding, community communications, project updates, campaigns, and engagement activities.",
-        "Coordinated with project stakeholders and surfaced member questions, feedback, and recurring concerns for resolution.",
+story.extend(role("Community Management & Growth Contributor", "Betboom", "Jan 2020 - Sep 2021",
+    "Built Discord and Telegram communities from scratch and supported ongoing management for an audience of approximately <b>50,000 members</b>.",
+    [
+        "Managed onboarding, member communications, project updates and engagement campaigns across community channels.",
+        "Handled member support with typical response times of approximately <b>5-7 minutes</b> and surfaced recurring issues and feedback to stakeholders."
     ]))
 
 story.extend(section("Additional Web3 Projects"))
 story.append(p("Dorum  |  SolFutureNFT  |  ChainPeak Global  |  Debonk"))
 story.extend(section("Tools"))
-story.append(p("<b>Community &amp; support:</b> Zendesk, Discord, Telegram, Telegram bots and Discord bots."))
-story.append(p("<b>Social &amp; content:</b> LinkedIn, X/Twitter, Buffer and Canva."))
+story.append(p("<b>Community &amp; support:</b> Zendesk, Discord, Telegram, Discord moderation/security/ticketing bots and Telegram automation."))
+story.append(p("<b>Social &amp; content:</b> X/Twitter, LinkedIn, Buffer and Canva."))
 story.append(p("<b>AI &amp; productivity:</b> Claude, ChatGPT and Notion."))
 story.append(p("<b>Team collaboration:</b> Trello, Slack and Google Workspace."))
 story.extend(section("Education"))
-story.append(p("<b>B.Sc.Ed., Mathematics and Education</b>  |  University of Lagos  |  Second Class Upper"))
+story.append(p("<b>B.Sc.Ed., Mathematics and Education</b> | University of Lagos | <b>Second Class Upper</b>"))
 
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print(f"Wrote {OUT}")
