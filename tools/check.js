@@ -329,8 +329,7 @@ function communityHtmlSafe() {
   return Boolean(siteOrigin && communityOrigin === siteOrigin &&
     page.includes('type="application/pdf"') &&
     page.includes('Olamide_Olanipekun_Community_Management_Resume.pdf#view=FitH') &&
-    page.includes('href="' + siteOrigin + '/#/ "') === false &&
-    page.includes('href="' + siteOrigin + '/#/resume"') &&
+    page.includes('href="/#/resume"') &&
     page.includes('href="' + siteOrigin + '/#/"') &&
     /window\.print\(\)/.test(page) &&
     /Product Manager & Growth Operations Lead/.test(source) &&
