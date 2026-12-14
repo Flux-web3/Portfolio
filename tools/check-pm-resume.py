@@ -26,7 +26,7 @@ REQUIRED = [
     "Limitless Prop Firm", "Sep 2022", "Dec 2023", "5,000 members",
     "six-person community team", "two-person website-support team",
     "Betboom", "Jan 2020", "Sep 2021", "50,000 members",
-    "FortaFlow", "SYNODOS", "SPATIUM", "Tourist",
+    "FortaFlow", "SYNODOS", "SPATIUM", "Capstone",
     "no live order execution", "synthetic markets", "market-data rights",
     "University of Lagos", "B.Sc. (Ed.), Mathematics and Education", "Second Class Upper",
 ]
