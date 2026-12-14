@@ -224,6 +224,11 @@ if (!rendered.Resume || !rendered.Resume.includes('community-resume.html'))
 
 
 
+
+/* --- navigation must collapse before the nine-link header overflows -------- */
+if (!/@media \(max-width:1120px\)\s*\{[^}]*\.burger\{display:grid\}[^}]*\.nav,\.nav-cta\{display:none\}/s.test(html))
+  fail('Nine-link primary navigation must switch to the mobile sheet by 1120px');
+
 /* --- full-site metadata and stale-status audit ---------------------------- */
 if (!/twitter:title" content="Olamide Olanipekun \| Technical Product Manager &amp; Product Builder"/.test(html))
   fail('Twitter title must match the current portfolio positioning');
