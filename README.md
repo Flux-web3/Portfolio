@@ -255,12 +255,10 @@ Nothing in this site is invented. Specifics worth knowing before you edit:
   May 2022 – Dec 2023 employer span, while the Community Management résumé lists both titles.
 - **Gotabit and Betboom are separate experience entries.** Gotabit is Feb 2021 – Oct 2022.
   Betboom is Jan 2020 – Sep 2021. Do not list either again as a current freelance/client role.
-- **Tourist (TS Academy capstone) is sourced from its Notion Document Hub and the
-  `Flux-web3/Tourist-App` repo, nothing else.** It is a travel-planning concept with a working
-  browser prototype; itinerary drafts use seeded templates rather than a live AI model. The survey
-  numbers (19 usable of 20, 68%, 4.3/5, 4.1/5, 7.3/10) are the hub's. The prototype's itinerary drafts
-  come from a seeded template bank, not a language model. The live URL is `tourist-app-blush.vercel.app`;
-  the older `tourist-app-nu-six` alias 404s.
+- **Capstone** is a travel-planning concept with a working browser prototype. It was
+  independently researched, scoped, documented, and built. It uses seeded itinerary templates,
+  not a live AI model; survey figures and implementation claims are limited to verified project
+  evidence. The live prototype and source repository remain linked from the case study.
 - **FortaFlow's coding/build work is currently paused**, and it is not a shipped or production-ready
   system. The public MVP scope is intermediate retail crypto/forex strategy definition, immutable
   versions, reproducible historical backtesting, performance/risk reporting, bounded stress scenarios,
