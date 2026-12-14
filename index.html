@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Olamide Olanipekun">
 <meta property="og:title" content="Olamide Olanipekun | Technical Product Manager &amp; Product Builder">
-<meta property="og:description" content="4+ years hands-on product/project management within 7+ years across product, operations, growth marketing, community management, customer support/CX, and trading. Explore FortaFlow, SYNODOS and SPATIUM product decisions.">
+<meta property="og:description" content="Technical Product Manager and product builder translating user and business needs into technical requirements, system decisions and delivery. Explore FortaFlow, SYNODOS and SPATIUM.">
 <meta property="og:url" content="https://olamide-olanipekun.vercel.app/">
 <!-- og:image must be absolute — Facebook, LinkedIn, X and Slack all refuse to
      resolve a relative path, and the card silently renders with no image. -->
@@ -49,7 +49,7 @@
   "name": "Olamide Olanipekun",
   "url": "https://olamide-olanipekun.vercel.app/",
   "jobTitle": "Technical Product Manager and Product Builder",
-  "description": "Technical product manager and product builder working across product strategy, engineering, analytics, growth and operations, including AI-assisted Web3 and fintech products.",
+  "description": "Technical product manager and product builder translating customer and business needs into product requirements, system decisions, integrations and delivery across fintech and trading products.",
   "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
   "email": "flux.fx05@gmail.com",
   "sameAs": [
@@ -1357,12 +1357,9 @@ const PROCESS = [
     tools:['Experimentation','Qualitative feedback','Iteration planning'] }
 ];
 
-/* Technical leads, and Growth and Operations are their own groups rather than
-   footnotes inside Product. The old Design and Delivery groups are gone: they
-   listed Figma, Jira, Trello, Notion and Slack, which the TOOLS block on this
-   same page already covers — and a tool inventory does not belong on the same
-   footing as product architecture. Five groups also means the page stops
-   repeating one block shape before the reader stops reading. */
+/* Skills are grouped by discipline rather than presented as one undifferentiated
+   tool inventory. Technical Product Management leads; product delivery, building,
+   analytics, growth, and operations/CX show the supporting breadth. */
 const SKILLS = [
   { g:'Technical Product Management', note:'Translate business needs into buildable technical direction',
     items:['Product architecture','REST APIs','Third-party integrations','Technical requirements','Acceptance criteria','System workflows','Technical trade-offs','Data and source requirements','Security and ownership considerations'] },
@@ -2069,7 +2066,7 @@ const About = () => `
 const Experience = () => `
   ${PageHead({n:'03',label:'experience',kicker:PROFILE.pmYears+' yrs product/project · '+PROFILE.totalYears+' yrs across marketing, operations, community & CX',
     h:'Where I have done the work.',
-    lede:'Product, community, growth marketing, customer support and operations roles across trading and Web3, informed by direct member and customer experience.'})}
+    lede:'Product roles spanning discovery, requirements, prioritisation, engineering coordination, and delivery, alongside earlier and concurrent work in growth, community, customer support, and operations.'})}
 
   <section class="shell sect">
     <div class="grid">
@@ -2167,10 +2164,10 @@ const Projects = () => {
           <span class="core-product-status">Telegram/Mini App runtime deployed · market-data and strategy gates remain</span>
         </article>
       </div>
-      <div class="pj-grid" style="margin-top:22px">
-        <div class="pj-cell"><h3 class="h3">My role — FortaFlow</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Product discovery, PRD, user journeys, requirements, acceptance criteria, prioritisation, UX and architecture decisions. I also use AI-assisted development to prototype and test ideas. Quantitative reliability and reproducible-backtesting work has merged; the full product remains in staged development.</p></div>
-        <div class="pj-cell"><h3 class="h3">My role — SYNODOS</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Defined the product's contract-matching rules, separate strategy workflows, fee-aware decision requirements, central risk controls, and immutable paper-trade reporting. The main-branch foundation is local and synthetic; live venue data, hosting and execution are not claimed.</p></div>
-        <div class="pj-cell"><h3 class="h3">My role — SPATIUM</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Set the crypto-only product boundary and shaped anomaly, liquidity, timeframe, alert-grouping, delivery and validation requirements. The Telegram/Mini App runtime is deployed; strategy validation and data-rights approval remain separate gates.</p></div>
+      <div class="pd-shared-grid" style="margin-top:22px">
+        <article><h3 class="h3">My role — FortaFlow</h3><p>Product discovery, PRD, user journeys, requirements, acceptance criteria, prioritisation, UX and architecture decisions. I also use AI-assisted development to prototype and test ideas. Quantitative reliability and reproducible-backtesting work has merged; the full product remains in staged development.</p></article>
+        <article><h3 class="h3">My role — SYNODOS</h3><p>Defined the product's contract-matching rules, separate strategy workflows, fee-aware decision requirements, central risk controls, and immutable paper-trade reporting. The main-branch foundation is local and synthetic; live venue data, hosting and execution are not claimed.</p></article>
+        <article><h3 class="h3">My role — SPATIUM</h3><p>Set the crypto-only product boundary and shaped anomaly, liquidity, timeframe, alert-grouping, delivery and validation requirements. The Telegram/Mini App runtime is deployed; strategy validation and data-rights approval remain separate gates.</p></article>
       </div>
       <div class="pd-cta-strip">
         <div><strong>How I made the product calls</strong><p class="sm">Scope boundaries, trade-offs, deferred features, technical decisions and current evidence for all three products.</p></div>
