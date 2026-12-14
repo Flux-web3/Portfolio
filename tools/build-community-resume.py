@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly build the two-page Community Management résumé PDF."""
+"""Build the two-page Community Manager and Customer Support résumé, refreshed 2026-12-14."""
 from __future__ import annotations
 import sys
 from pathlib import Path
