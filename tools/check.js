@@ -422,8 +422,8 @@ if (!canonicalOrigin) {
   const readmePath = path.join(root, 'README.md');
   if (fs.existsSync(readmePath)) {
     const readme = fs.readFileSync(readmePath, 'utf8');
-    if (!readme.includes('Live: <' + canonicalOrigin + '/#/>'))
-      fail('README live URL must use the main page canonical origin');
+    if (!readme.includes('Portfolio: <' + canonicalOrigin + '/#/>'))
+      fail('README portfolio URL must use the main page canonical origin');
     if (!readme.includes('<' + canonicalOrigin + '>'))
       fail('README production URL must use the main page canonical origin');
   }
