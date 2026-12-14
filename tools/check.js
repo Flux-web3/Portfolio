@@ -321,9 +321,9 @@ if (!homeBlock.includes('<a class="tlink" href="#/projects">All projects and pro
   fail('Homepage All projects link must route to the Projects page');
 if (!/og:description" content="Technical Product Manager and product builder translating user and business needs into technical requirements, system decisions and delivery/i.test(html.slice(0, html.indexOf('</head>'))))
   fail('Open Graph description must reflect the current Technical Product Manager positioning');
-const homeBlock = html.slice(html.indexOf('const Home = () =>'), html.indexOf('const PageHead'));
-if (!/Technical Product Manager/.test(homeBlock) || !/&amp; Product Builder/.test(homeBlock) ||
-    !/APIs, integrations, system architecture and technical trade-offs/.test(homeBlock))
+const homePositioningBlock = html.slice(html.indexOf('const Home = () =>'), html.indexOf('const PageHead'));
+if (!/Technical Product Manager/.test(homePositioningBlock) || !/&amp; Product Builder/.test(homePositioningBlock) ||
+    !/APIs, integrations, system architecture and technical trade-offs/.test(homePositioningBlock))
   fail('Homepage must identify Technical Product Management, product building, and technical execution');
 const capabilityBlock = html.slice(html.indexOf('const WHAT_I_DO = ['), html.indexOf('const METRICS = ['));
 if (!/h:'Technical Product Management'/.test(capabilityBlock) || capabilityBlock.indexOf("h:'Technical Product Management'") > capabilityBlock.indexOf("h:'Product Strategy & Delivery'"))
