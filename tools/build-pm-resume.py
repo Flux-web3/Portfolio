@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build Olamide Olanipekun's current two-page Product Manager résumé.
 
-Source of truth: the corrected LinkedIn Experience history supplied on
-2026-11-04. Overlapping engagements remain separate and overlapping dates are
-not added together when stating years of experience.
+Source of truth: the refined Product Manager résumé uploaded 2026-12-11,
+reconciled with current product statuses and the owner's 2026-12-14 confirmation
+that Deserialise.xyz processed $30M+ in team volume in roughly six months.
 
 Run: python tools/build-pm-resume.py [output.pdf]
 Requires: Python 3 and ReportLab.
