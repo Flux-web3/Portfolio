@@ -141,11 +141,9 @@ doc = SimpleDocTemplate(
 )
 story = []
 
-# Page 1: profile and latest product roles.
 story.append(P("OLAMIDE OLANIPEKUN", "Name"))
-story.append(P("TECHNICAL PRODUCT MANAGER  |  PRODUCT STRATEGY, GROWTH &amp; OPERATIONS", "Headline"))
+story.append(P("TECHNICAL PRODUCT MANAGER  |  PRODUCT STRATEGY, ANALYTICS &amp; GROWTH", "Headline"))
 story.append(P(
-    'Lagos, Nigeria  &nbsp;|&nbsp; flux.fx05@gmail.com  &nbsp;|&nbsp; '
     '<link href="https://www.linkedin.com/in/olanipekun-olamide-flux-939a34235/" color="#1876B9">LinkedIn</link>  &nbsp;|&nbsp; '
     '<link href="https://olamide-olanipekun.vercel.app/#/" color="#1876B9">Portfolio</link>  &nbsp;|&nbsp; '
     '<link href="https://github.com/Flux-web3" color="#1876B9">GitHub</link>  &nbsp;|&nbsp; '
@@ -153,125 +151,114 @@ story.append(P(
 
 story.extend(section("Professional Summary"))
 story.append(P(
-    "Technical Product Manager with <b>4+ years of hands-on PM experience</b> within <b>7+ years</b> "
-    "across product, operations, marketing, growth, community, customer experience, and trading. Translate "
-    "ambiguous business and user needs into product strategy, requirements, prioritised backlogs, and "
-    "cross-functional delivery across Web3, fintech, SaaS, and AI. Contributed to <b>$30M+ swap volume in six "
-    "months</b>, a <b>40%</b> onboarding/activation improvement, and a <b>30%</b> reduction in YNX workflow bottlenecks.", "Summary"))
+    "Technical Product Manager with <b>4+ years of hands-on product and project management</b> within <b>7+ years</b> "
+    "across product, growth, operations, marketing, community and customer experience. Leads discovery-to-launch work "
+    "through research, requirements, prioritisation, prototypes, analytics and cross-functional delivery. Technical fluency "
+    "across Web3 products, APIs, data analysis, product architecture and AI-assisted development.", "Summary"))
 
 metrics = Table([[
-    P("<b>$30M+</b><br/><font color='#667482'>swap volume in 6 months</font>"),
-    P("<b>40%</b><br/><font color='#667482'>activation improvement</font>"),
+    P("<b>$30M+</b><br/><font color='#667482'>platform volume in ~6 months</font>"),
+    P("<b>40%</b><br/><font color='#667482'>activation improvement contributed to</font>"),
     P("<b>30%</b><br/><font color='#667482'>YNX workflow bottlenecks reduced</font>"),
-    P("<b>5K+ / ~50K</b><br/><font color='#667482'>communities managed</font>")
+    P("<b>8-person</b><br/><font color='#667482'>Debonk team led</font>")
 ]], colWidths=[45*mm,45*mm,45*mm,45*mm])
 metrics.setStyle(TableStyle([
-    ("BACKGROUND", (0,0), (-1,-1), PALE),
-    ("BOX", (0,0), (-1,-1), 0.5, LINE),
-    ("INNERGRID", (0,0), (-1,-1), 0.35, LINE),
-    ("VALIGN", (0,0), (-1,-1), "MIDDLE"),
-    ("ALIGN", (0,0), (-1,-1), "CENTER"),
-    ("LEFTPADDING", (0,0), (-1,-1), 5),
-    ("RIGHTPADDING", (0,0), (-1,-1), 5),
-    ("TOPPADDING", (0,0), (-1,-1), 5),
-    ("BOTTOMPADDING", (0,0), (-1,-1), 5),
+    ("BACKGROUND",(0,0),(-1,-1),PALE),("BOX",(0,0),(-1,-1),0.5,LINE),
+    ("INNERGRID",(0,0),(-1,-1),0.35,LINE),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+    ("ALIGN",(0,0),(-1,-1),"CENTER"),("LEFTPADDING",(0,0),(-1,-1),5),
+    ("RIGHTPADDING",(0,0),(-1,-1),5),("TOPPADDING",(0,0),(-1,-1),5),
+    ("BOTTOMPADDING",(0,0),(-1,-1),5)
 ]))
 story.append(metrics)
 
-story.extend(section("Core Product Competencies"))
+story.extend(section("Core Product Capabilities"))
 story.append(P(
-    "<b>Discovery &amp; strategy:</b> user research, problem framing, opportunity validation, product strategy, roadmaps and competitor analysis. "
-    "<b>Product definition:</b> PRDs, user stories, acceptance criteria, user journeys, MVP scope, RICE / MoSCoW and backlog management. "
-    "<b>Delivery &amp; leadership:</b> Scrum, Kanban, Scrumban, sprint planning, stakeholder alignment, cross-functional delivery, UAT and release coordination. "
-    "<b>Growth &amp; operations:</b> go-to-market, onboarding, activation, retention, lifecycle optimisation, product operations and workflow automation. "
-    "<b>Analytics &amp; experimentation:</b> SQL, Mixpanel, Amplitude, Dune, KPI tracking, funnel analysis, performance reporting and experimentation. "
-    "<b>Technical product building:</b> product architecture, REST APIs, third-party integrations, UX prototyping and AI-assisted development. "
-    "<b>Customer, community &amp; CX:</b> customer support workflows, issue triage and escalation, community strategy, moderation, member engagement and feedback loops.",
-    "Skill"))
+    "<b>Strategy:</b> discovery, user research, market analysis, opportunity assessment and roadmaps. "
+    "<b>Definition:</b> PRDs, user stories, acceptance criteria, journeys, MVP scope, RICE and MoSCoW. "
+    "<b>Delivery:</b> Agile, Scrum, Kanban, sprint/backlog management, UAT and release readiness. "
+    "<b>Analytics:</b> SQL, Mixpanel, Amplitude, Dune, KPI/funnel analysis and experimentation. "
+    "<b>Technical:</b> APIs, integrations, architecture, wireframes, prototypes and AI-assisted development.", "Skill"))
 
 story.extend(section("Professional Experience"))
-story.extend(role("Product Manager | Growth Lead", "YNX", "Apr 2025 - May 2026", "United Kingdom · Remote",
-    "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch, then sourced moderators, marketing talent, and developers for operations, growth, and product delivery.",
+story.extend(role("Product Manager & Growth Lead", "YNX", "Apr 2025 - May 2026", "",
+    "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch, then sourced moderators, marketing talent and developers for operations, growth and product delivery.",
     [
-        "Built and launched an MVP, managed its lifecycle, and coordinated engineering and cross-functional delivery.",
-        "Sourced marketing talent and developers to support growth initiatives and product delivery.",
-        "Partnered with leadership on product direction, growth strategy, grants, and fundraising; managed sprint planning, backlog priorities, and competitor research.",
-        "Improved operational workflows, reducing bottlenecks by <b>30%</b>."
+        "Led the MVP workstream from requirements and prioritised backlog through engineering delivery and launch; partnered with founders on product direction, roadmap and opportunity decisions.",
+        "Created user flows, UI/UX wireframes and interactive prototypes to validate concepts and clarify implementation.",
+        "Coordinated sprint planning, dependencies, testing and launch readiness across engineering, operations and growth; market research and process improvements contributed to a <b>30% reduction in workflow bottlenecks</b>.",
+        "Supported grants and fundraising initiatives while sourcing moderators, marketing talent and developers for community, growth and product delivery."
     ]))
-story.extend(role("Product Manager", "Dextopus", "Aug 2025 - Feb 2026", "Hybrid",
-    "Supported product growth, product operations, and lifecycle optimisation for a fintech platform following launch.",
+story.extend(role("Product Manager", "Dextopus | Web3 product", "Aug 2025 - Feb 2026", "",
+    "Translated business, partner and user needs into product requirements and delivery priorities for a Web3 product team.",
     [
-        "Optimised onboarding and activation workflows to improve engagement and retention.",
-        "Translated user needs, behavioural data, and operational feedback into prioritised features with product and technical teams."
+        "Produced user flows, wireframes and prototypes; clarified implementation trade-offs with developers and aligned requirements across technical and business contributors.",
+        "Reviewed end-to-end workflows and usability, incorporating partner and user feedback into iterative product improvements."
     ]))
-story.extend(role("Product Manager | Team Lead", "Debonk Bot", "Jun 2025 - Jan 2026", "",
-    "Led product and team execution for Debonk Bot, moving the concept toward an initial product.",
+story.extend(role("Product Manager & Growth Operations Lead", "Deserialise.xyz | Web3 swap aggregator", "Apr 2024 - May 2025", "",
+    "Led product and ecosystem operations for a best-price digital-asset swap aggregator. The wider team processed <b>$30M+ in platform volume within roughly six months</b>.",
     [
-        "Led 0-to-1 product direction and coordinated delivery with a multidisciplinary team of approximately <b>eight people</b>.",
-        "Contributed to onboarding, demo trading, gamification, and the mini-app experience."
+        "Positioned the product around the <b>Eclipse chain launch</b> and focused initial go-to-market on Asia, which became its largest user region.",
+        "Improved onboarding and engagement journeys, contributing to a reported <b>40% activation improvement</b>.",
+        "Coordinated product messaging and ecosystem campaigns with product and engineering contributors."
     ]))
-story.extend(role("Product Manager", "Deserialize", "Apr 2024 - May 2025", "Lagos, Nigeria · Remote",
-    "Led product and ecosystem operations for a best-price Web3 swap aggregator that processed <b>$30M+ in its first six months</b> (team outcome).",
-    [
-        "Coordinated discovery, requirements, prioritisation, and delivery with engineering and stakeholders.",
-        "Used behavioural data and operational feedback to improve onboarding, activation, and retention."
-    ], keep_all=True))
 
-# Earlier experience, selected product work, tools, and education flow naturally
-# into the remaining first-page space before continuing onto page two.
-story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "May 2022 - Dec 2023", "",
-    "Led product and growth operations informed by user/community feedback. Built <b>5,000+ member</b> Discord/Telegram communities, led a <b>six-person community team</b> and a separate <b>two-person website support team</b>, and implemented Zendesk with <b>5–15-minute responses</b>.",
-    []))
-story.extend(role("Community Manager", "Gotabit", "Feb 2021 - Oct 2022", "",
-    "Managed community operations, customer support, content coordination, and engagement, acting as a communication link between users and the technical team.",
+# Page two continues with earlier and project-based experience.
+story.extend(section("Professional Experience (Continued)"))
+story.extend(role("Product Manager & Team Lead", "Debonk Bot", "Jun 2025 - Jan 2026", "",
+    "Led product planning and team execution for a Web3 bot project.",
     [
-        "Managed community communications, social content, onboarding, and member support.",
-        "Programmed community bots, coordinated technical issues, hosted AMAs and events, and enforced community rules.",
-        "Prepared weekly reports on activity, engagement, feedback, and outstanding issues."
+        "Led an eight-person team, mapping bot user journeys and creating wireframes, design references and prototypes.",
+        "Translated product needs into structured tasks, delivery priorities and clear contributor responsibilities."
+    ]))
+story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "Sep 2022 - Dec 2023", "",
+    "Led community and growth operations informed by member feedback and day-to-day user needs.",
+    [
+        "Built Discord and Telegram communities beyond <b>5,000 members</b> through onboarding, moderation, announcements and engagement campaigns.",
+        "Coordinated a six-person community team and a separate two-person website-support team; introduced Zendesk ticketing, triage and escalation workflows with approximately <b>5-15-minute response times</b>.",
+        "Configured Discord moderation, security, ticketing and alert bots, and tailored Telegram automation to improve community operations."
     ]))
 story.extend(role("Community Management & Growth Contributor", "Betboom", "Jan 2020 - Sep 2021", "",
-    "Created and supported Discord and Telegram communities from the ground up for a community of approximately <b>50,000 members</b>.",
+    "Built and supported Discord and Telegram communities for an audience of approximately <b>50,000 members</b>.",
     [
-        "Created Discord and Telegram communities from scratch for approximately <b>50,000 members</b>, handling onboarding, updates, and engagement campaigns.",
-        "Managed member support with typical response times of <b>5–7 minutes</b> and surfaced recurring issues and feedback to stakeholders."
+        "Managed onboarding, project communications, engagement campaigns and member feedback across community channels.",
+        "Supported member enquiries and surfaced recurring questions and issues to project stakeholders."
     ]))
 
-story.extend(section("Selected Product-Building Work"))
+story.extend(section("Selected Product Work"))
 story.append(KeepTogether([
-    P("FortaFlow | Independent Product Builder", "ProjectTitle"),
-    P("A trading-strategy research and validation product scoped for intermediate retail crypto and forex traders. Led discovery, requirements, UX, architecture, prototyping, and MVP planning. <b>Build is paused; it is not shipped and has no live-order path.</b> MVP scope: explicit rules, immutable strategy versions, reproducible historical backtests, performance/risk reporting, bounded stress scenarios, and manual/CSV journaling."),
-    P("Tools: Notion, ChatGPT, Claude, Google Stitch, Lovable, Claude Code, Supabase, GitHub, Vercel.", "RoleMeta"),
-    Spacer(1,3)
+    P("FortaFlow | Independent Product Build", "ProjectTitle"),
+    P("AI-assisted trading-strategy research and validation for crypto and forex. Scope includes versioned rules, reproducible historical testing, risk/performance review and read-only market intelligence. Quantitative reliability and reproducible-backtesting work has merged; Strategy Builder and bounded MAVI provider qualification remain staged. <b>No live order execution.</b>"),
+    Spacer(1,2)
 ]))
 story.append(KeepTogether([
-    P("AI-Powered Job Discovery &amp; Automation", "ProjectTitle"),
-    P("Built n8n workflows for job discovery, filtering, deduplication, AI relevance scoring, scheduling, and alerts."),
-    Spacer(1,3)
+    P("SYNODOS | Prediction-Market Intelligence", "ProjectTitle"),
+    P("Prediction-market research and paper trading with separate probability/value and price-scalp workflows, central risk controls and immutable decision reports. The current foundation uses deterministic synthetic markets; live venue integration and real-money execution are excluded."),
+    Spacer(1,2)
+]))
+story.append(KeepTogether([
+    P("SPATIUM | Crypto Market Intelligence", "ProjectTitle"),
+    P("Crypto Spot and linear-perpetual monitoring that separates volume anomalies from liquidity/tradeability checks and groups related Telegram alerts. Telegram/Mini App runtime is deployed; market-data rights and strategy validation remain gates. No order execution."),
+    Spacer(1,2)
 ]))
 story.append(KeepTogether([
     P("Tourist | TS Academy Capstone", "ProjectTitle"),
-    P("Defined a budget-first travel MVP from 19 usable survey responses, documented and prioritised scope, then built and deployed a React/TypeScript prototype. Itinerary drafts use seeded templates, not a live AI model.")
+    P("Ran discovery and a 19-response traveller survey, prioritised P0/P1/P2 scope and built a React/TypeScript browser prototype for travel planning, budgeting and itinerary organisation. Itinerary drafts use seeded templates.")
 ]))
 
 story.extend(section("Tools &amp; Technologies"))
-for item in [
-    "<b>Product delivery &amp; collaboration:</b> Jira, Notion, Trello, ClickUp, Slack and Google Workspace.",
-    "<b>Product analytics &amp; data:</b> SQL, Mixpanel, Amplitude and Dune.",
-    "<b>Design &amp; prototyping:</b> Figma, Google Stitch and Lovable.",
-    "<b>AI-assisted building &amp; automation:</b> ChatGPT, Claude, Claude Code, n8n, Zapier, GitHub, Supabase and Vercel.",
-    "<b>Community &amp; customer operations:</b> Discord, Telegram and Zendesk."
-]:
-    story.append(P(item, "Skill"))
+story.append(P(
+    "<b>Product &amp; collaboration:</b> Notion, Jira, Trello, ClickUp, Monday.com, Asana, Confluence and Slack. "
+    "<b>Analytics:</b> Mixpanel, Amplitude, SQL (basic-intermediate; joins) and Dune. "
+    "<b>Design &amp; delivery:</b> Figma, GitHub, Vercel, Supabase and AWS. "
+    "<b>Automation &amp; support:</b> Zapier, n8n and Zendesk. "
+    "<b>AI &amp; communications:</b> Claude, ChatGPT, Claude Code, Discord and Telegram.", "Skill"))
 
 story.extend(section("Education &amp; Professional Development"))
-story.append(P("<b>B.Sc.Ed., Mathematics and Education</b> | University of Lagos, Lagos, Nigeria | Second Class Upper"))
+story.append(P("<b>B.Sc. (Ed.), Mathematics and Education</b> | University of Lagos | <b>Second Class Upper</b>"))
 story.append(P(
-    'DataCamp: <link href="https://www.datacamp.com/completed/statement-of-accomplishment/course/d2b403c9775c6f044933a0f0c04b995599f52745" color="#1876B9">Introduction to SQL</link>, '
-    '<link href="https://www.datacamp.com/completed/statement-of-accomplishment/course/639e3d23f56331e4778550bfe3a969aad4971fcc" color="#1876B9">Intermediate SQL</link>, '
-    '<link href="https://www.datacamp.com/completed/statement-of-accomplishment/course/65fee3ea851aa182dd6c8d6487c9c8d04182cf49" color="#1876B9">Joining Data in SQL</link>, '
-    'Data Manipulation in SQL, PostgreSQL Summary Statistics &amp; Window Functions, Introduction to Data, Introduction to Data Literacy, Communicating Data Insights.  |  '
-    'Understanding Artificial Intelligence.' 
-))
+    "Professional learning: Introduction to SQL; Intermediate SQL; Joining Data in SQL; Data Manipulation in SQL; "
+    "PostgreSQL Summary Statistics and Window Functions; Introduction to Data; Introduction to Data Literacy; "
+    "Communicating Data Insights; Understanding Artificial Intelligence.", "Skill"))
 
 doc.build(story, onFirstPage=page_frame, onLaterPages=page_frame)
 print(f"Wrote {OUT}")
