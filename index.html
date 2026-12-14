@@ -900,7 +900,7 @@ const PROFILE = {
      shows, which is "Product Manager". Describing your own practice is
      positioning; printing a title you were not given next to an employer's name
      is invention. Do not let the second one creep in. */
-  title:'Product & Project Management · Community Growth · Operations',
+  title:'Technical Product Manager · Product Builder',
   location:'Lagos, Nigeria',
   /* Split deliberately. Relocation belongs to where he is; work mode belongs to
      how he works. The old single line said "open to" twice, which reads as
@@ -910,8 +910,8 @@ const PROFILE = {
   availability:'Remote or hybrid · open to global opportunities and relocation',
   pmYears:'4+',
   totalYears:'7+',
-  brand:'I build better products and communities by connecting user needs, data, support, growth, and execution.',
-  brandSecondary:"I don't just manage products. I build them.",
+  brand:'I turn user and business problems into buildable product decisions — connecting requirements, engineering, data, and delivery.',
+  brandSecondary:'I make product intent clear enough to build, test, measure, and improve.',
   philosophy:['Build.','Measure.','Learn.','Evolve.'],
   arc:'Product Management → Technical Product Management → Product Leadership',
   resumeFile:'Olamide-Olanipekun-Product-Manager.pdf',
@@ -983,12 +983,12 @@ const NAV = [
    orphan on the last row — strategy and execution were merged to make the room,
    which is honest anyway: in practice they are one continuous job. */
 const WHAT_I_DO = [
-  { n:'01', h:'Technical Product',    p:'Working with engineering on systems, APIs, integrations, product architecture, and the technical trade-offs behind a decision.' },
-  { n:'02', h:'Strategy & Execution', p:'Discovery, roadmaps, PRDs, prioritisation, agile delivery, backlog management, stakeholder alignment.' },
-  { n:'03', h:'Growth',               p:'Onboarding, activation, retention, user journeys, lifecycle, community and ecosystem growth.' },
-  { n:'04', h:'Operations',           p:'Product and ecosystem operations, process design, operational systems, workflow automation, clearing delivery bottlenecks.' },
-  { n:'05', h:'Analytics',            p:'SQL, product analytics, experimentation, behavioural analysis, success metrics.' },
-  { n:'06', h:'Product Building',     p:'Prototyping, AI-assisted development, automation workflows, MVP development.' }
+  { n:'01', h:'Technical Product Management', p:'Translate product intent into technical requirements, API and integration needs, system boundaries, acceptance criteria, and explicit engineering trade-offs.' },
+  { n:'02', h:'Product Strategy & Delivery', p:'Discovery, user journeys, PRDs, roadmaps, prioritisation, backlog management, agile delivery, and stakeholder alignment.' },
+  { n:'03', h:'Product Building', p:'Prototype product ideas, test workflows, and use AI-assisted development and automation to make concepts tangible.' },
+  { n:'04', h:'Data & Analytics', p:'Use SQL, product analytics, funnels, behavioural analysis, and experiments to understand performance and guide decisions.' },
+  { n:'05', h:'Growth & Go-to-Market', p:'Onboarding, activation, retention, lifecycle, positioning, community, and ecosystem growth.' },
+  { n:'06', h:'Operations & Customer Experience', p:'Design repeatable operating processes, support systems, escalation paths, and workflows that improve the end-to-end product experience.' }
 ];
 
 /* Figures are experience highlights, presented as contributed-to outcomes rather
@@ -1364,18 +1364,18 @@ const PROCESS = [
    footing as product architecture. Five groups also means the page stops
    repeating one block shape before the reader stops reading. */
 const SKILLS = [
-  { g:'Technical',  note:'Working inside the system, not beside it',
-    items:['AI-assisted development','Product architecture','REST APIs','Third-party integrations','Automation','Technical trade-offs','Product prototyping','UX thinking','Supabase','Vercel'] },
-  { g:'Product',    note:'Strategy through delivery',
-    items:['Product Strategy','Product Discovery','Roadmapping','PRDs','User Research','Prioritisation','Agile','Product Lifecycle','Stakeholder Management'] },
-  { g:'Growth',     note:'Adoption, activation, retention',
+  { g:'Technical Product Management', note:'Translate business needs into buildable technical direction',
+    items:['Product architecture','REST APIs','Third-party integrations','Technical requirements','Acceptance criteria','System workflows','Technical trade-offs','Data and source requirements','Security and ownership considerations'] },
+  { g:'Product Strategy & Delivery', note:'From discovery to coordinated implementation',
+    items:['Product Strategy','Product Discovery','User Research','User Journeys','PRDs','Roadmapping','Prioritisation','Agile','Backlog Management','Stakeholder Management','Product Lifecycle'] },
+  { g:'Product Building', note:'Make ideas testable and workflows repeatable',
+    items:['AI-assisted development','Product prototyping','UX thinking','Workflow automation','Supabase','Vercel'] },
+  { g:'Data & Analytics', note:'Evidence for product decisions',
+    items:['SQL','Mixpanel','Amplitude','Google Sheets','Product Metrics','Data Analysis','Funnel Analysis','Experimentation'] },
+  { g:'Growth & Go-to-Market', note:'Adoption, activation, retention',
     items:['Growth Marketing','Onboarding','Activation','Retention','Lifecycle','Community','Go-to-Market'] },
-  { g:'Operations', note:'Making the process repeatable',
-    items:['Product Operations','Ecosystem Operations','Process Design','Operational Systems','Workflow Automation','Cross-functional Coordination'] },
-  { g:'Analytics',  note:'Evidence for product decisions',
-    items:['SQL','Mixpanel','Amplitude','Google Sheets','Product Metrics','Data Analysis','Experimentation'] },
-  { g:'Community & CX', note:'Build, support, and retain members',
-    items:['Community strategy','Community building and growth','Discord & Telegram','Moderation & onboarding','Member engagement','Campaigns, giveaways & AMAs','Team coordination','Zendesk','Ticketing & escalation','Support SLAs','SOPs & knowledge bases','X/Twitter & LinkedIn','Social publishing'] }
+  { g:'Operations & Customer Experience', note:'The operating system around the product',
+    items:['Product Operations','Ecosystem Operations','Process Design','Operational Systems','Cross-functional Coordination','Community strategy','Community building and growth','Discord & Telegram','Moderation & onboarding','Member engagement','Zendesk','Ticketing & escalation','Support SLAs','SOPs & knowledge bases','X/Twitter & LinkedIn','Social publishing'] }
 ];
 
 /* Still building depth. SQL moved out of this list once the coursework below
@@ -1758,16 +1758,16 @@ const Home = () => `
       <div class="col">
         <div class="hero-eyebrow">
           <span class="dot" aria-hidden="true"></span>
-          <span class="mono">${PROFILE.pmYears} yrs hands-on product/project management · ${PROFILE.totalYears} yrs across product, operations, growth marketing, community, CX &amp; trading</span>
+          <span class="mono">${PROFILE.pmYears} yrs product/project management · technical product focus · ${PROFILE.totalYears} yrs across growth, operations, community, CX &amp; trading</span>
         </div>
         <h1 class="display hero-h1">
-          <span class="ln"><span>I build products</span></span>
-          <span class="ln"><span>from ambiguity to impact.</span></span>
+          <span class="ln"><span>Technical Product Manager</span></span>
+          <span class="ln"><span>&amp; Product Builder.</span></span>
         </h1>
         ${/* The years figure is in the eyebrow directly above this, so repeating
              it here spent the most valuable line on the site restating a fact the
              reader had just read. This says what the eyebrow cannot. */''}
-        <p class="lede hero-lede">I combine hands-on product/project management with community growth, customer support, growth marketing and operations. I turn user problems into clear delivery plans, strengthen the systems around a product, and use data and feedback to improve outcomes.</p>
+        <p class="lede hero-lede">I bridge user and business problems with engineering execution. I translate ambiguous needs into product requirements, user journeys and acceptance criteria; work with engineering on APIs, integrations, system architecture and technical trade-offs; and use data to evaluate outcomes. My wider experience in growth, customer experience and operations helps me see the full product lifecycle.</p>
         <div class="btns">
           <a class="btn btn-p" href="#/projects">View my work</a>
           ${resumeButton()}
@@ -1776,7 +1776,7 @@ const Home = () => `
         <dl class="hero-meta">
           <div><dt>Based in</dt><dd>${PROFILE.location} · ${PROFILE.relocation.replace('Open','open')}</dd></div>
           <div><dt>Currently</dt><dd>Founder — <a href="#/projects">FortaFlow</a> (part-time; staged development)</dd></div>
-          <div><dt>Open to</dt><dd>Product, community and growth roles · remote or hybrid</dd></div>
+          <div><dt>Open to</dt><dd>Technical Product Management and Product Management roles · remote or hybrid</dd></div>
         </dl>
       </div>
     </div>
@@ -1819,10 +1819,10 @@ const Home = () => `
     <div class="grid">
       ${Rail('02','about')}
       <div class="col">
-        ${SectionHeader({label:'About',h:'I work across product, engineering, data, growth, and operations — not only the parts that fit a job title.'})}
+        ${SectionHeader({label:'About',h:'I connect product decisions to the systems and engineering work required to deliver them.'})}
         <div class="measure mt-m">
-          <p class="body">I take products from ambiguity to clarity: turning ideas into structured requirements, working with engineering on the systems underneath them, and building the operational process that keeps a product running once it ships.</p>
-          <p class="body">The approach is simple. Understand the problem deeply, make the trade-offs explicit, build deliberately, measure what matters, and keep improving.</p>
+          <p class="body">My focus is technical product management: understanding the user and business problem, translating it into clear requirements, and working with engineering to shape the APIs, integrations, workflows, and system boundaries behind the experience.</p>
+          <p class="body">I stay involved from discovery and prioritisation through acceptance criteria, implementation decisions, testing evidence, and iteration. Growth, customer experience, and operations add an important perspective: I understand what happens before a user arrives, while they use the product, and when something goes wrong.</p>
         </div>
         <div class="mt-m"><a class="tlink" href="#/about">More about me${ICON.ar()}</a></div>
       </div>
@@ -1928,8 +1928,8 @@ const PageHead = ({n,label,h,lede,kicker}) => `
 
 const About = () => `
   ${PageHead({n:'02',label:'about',kicker:'about',
-    h:'I came to product through support, operations, community, and trading.',
-    lede:'A product and project management professional with ' + PROFILE.pmYears + ' years hands-on experience within ' + PROFILE.totalYears + ' years spanning product, operations, growth marketing, community management, customer support/CX, Web3, and trading.'})}
+    h:'I work at the intersection of product, engineering, data, and delivery.',
+    lede:'Technical product management is the direction of my work: turning customer and business problems into clear product requirements, technical decisions, and coordinated delivery. I bring ' + PROFILE.pmYears + ' years hands-on product/project management within ' + PROFILE.totalYears + ' years across growth, operations, community, customer experience, and trading.'})}
 
   ${/* The metric strip that used to sit here now opens the Home page, where the
        twenty-second reader actually is. Repeating it one click later added length
@@ -1940,8 +1940,8 @@ const About = () => `
       <div class="col">
         ${SectionHeader({label:'Who I am',h:'I take products from ambiguity to clarity.'})}
         <div class="measure mt-m">
-          <p class="body">I enjoy turning ideas into structured product requirements, working with engineering on the systems underneath them, and building the operational process that makes products and teams work better.</p>
-          <p class="body">I use frameworks like RICE, MoSCoW, and Value vs. Risk to prioritise opportunities while balancing user value, business impact, technical complexity, and risk. But I am most comfortable where the problem is not fully defined. Rather than waiting for perfect requirements, I break the ambiguity into smaller problems, validate assumptions, align stakeholders, and create a path from idea to execution.</p>
+          <p class="body">I work between the customer problem and the engineering solution. That means clarifying the outcome, mapping the user journey, writing requirements and acceptance criteria, identifying dependencies, and making sure the team understands what must be true for a feature to work.</p>
+          <p class="body">I use RICE, MoSCoW, and Value vs. Risk to prioritise opportunities while balancing user value, business impact, technical complexity, delivery effort, and risk. I am comfortable with ambiguity: I separate evidence from assumptions, validate the riskiest unknowns, align stakeholders, and give engineering a clear problem to solve without prescribing an unnecessary implementation.</p>
         </div>
         <div class="mt-l">
           <p class="mono" style="margin-bottom:12px">Where my ${PROFILE.totalYears} years have been spent</p>
@@ -1977,10 +1977,12 @@ const About = () => `
     <div class="grid">
       ${Rail('03','building')}
       <div class="col">
-        ${SectionHeader({label:'The technical side',h:'I can move from an idea to a product structure, from a requirement to a prototype, and from a repetitive problem to an automated workflow.'})}
+        ${SectionHeader({label:'Technical product ownership',h:'I make the product behaviour, system boundaries, and acceptance conditions explicit before a team commits to building.'})}
         <div class="measure mt-m">
-          <p class="body">This is the part of the job I would defend hardest. I have built product prototypes and automation workflows from scratch, and used AI-assisted development to make product ideas testable. FortaFlow is the current instance: I led its product discovery, requirements, UX, and architecture. Quantitative reliability and reproducible-backtesting work has merged; the Strategy Builder, bounded MAVI provider qualification and managed MetaTrader gateway remain staged work. The full product is not yet a production release, so I distinguish implementation evidence from roadmap scope.</p>
-          <p class="body">In a team that shows up as being useful in the engineering conversation rather than waiting for its output — reading the system before writing the requirement, understanding what an API can and cannot return before promising it in a spec, and knowing which technical shortcut is worth taking this quarter and which one becomes next year's rewrite.</p>
+          <p class="body">On FortaFlow, I led discovery, PRD development, user journeys, requirements, acceptance criteria, prioritisation, UX, and architecture decisions for strategy authoring, immutable versions, reproducible backtesting, risk reporting, and journaling. Quantitative reliability and reproducible-backtesting work has merged; the Strategy Builder, bounded MAVI provider qualification, and managed MetaTrader gateway remain staged. The full product is not a production release.</p>
+          <p class="body">On SYNODOS, the product decisions include matching contracts by their actual resolution terms, separating probability/value analysis from price-scalp economics, centralising risk eligibility, and requiring an immutable decision report before a paper trade. The current foundation uses synthetic markets and remains local; it does not establish live venue integration or trading performance.</p>
+          <p class="body">On SPATIUM, I have shaped the crypto-only scope, timeframe baselines, the separation of volume activity from tradeability, grouped alert behaviour, and explicit data-rights and strategy-validation gates. The Telegram/Mini App runtime is deployed, but that does not mean its strategy is validated or that every data source is approved for commercial use.</p>
+          <p class="body">My role is to make the problem, required behaviour, constraints, risks, and acceptance evidence clear — and to stay close to engineering as implementation exposes new trade-offs. I use AI-assisted development and prototypes to test ideas, but I do not present that as personally engineering every production system.</p>
         </div>
         <div class="panel-flat mt-l">
           <p class="mono" style="margin-bottom:16px">The loop I can run end to end</p>
@@ -2141,13 +2143,13 @@ const Projects = () => {
   const t = PROJECTS.tourist;
   return `
   ${PageHead({n:'04',label:'projects',kicker:'selected work',
-    h:'Products, prototypes and systems I have worked on.',
-    lede:'Three product builds, followed by a capstone and selected product, growth and operations work.'})}
+    h:'Product decisions translated into systems, workflows, and evidence.',
+    lede:'Case studies across FortaFlow, SYNODOS and SPATIUM show how I frame problems, define technical requirements, make architecture and scope trade-offs, and separate shipped evidence from planned work.'})}
 
   <section class="shell sect"><div class="grid">
     ${Rail('01','product builds')}
     <div class="col">
-      ${SectionHeader({label:'Product portfolio',h:'Different problems. Deliberate boundaries.',sub:'The product decision page goes deeper into choices, opportunity costs, exclusions and implementation status.'})}
+      ${SectionHeader({label:'Product portfolio',h:'Three products. Three distinct technical problems.',sub:'Each case study makes the product role visible: problem framing, requirements, system boundaries, key trade-offs, implementation evidence, and what remains unproven.'})}
       <div class="core-product-grid" style="margin-top:28px">
         <article class="core-product-card core-product-ff">
           <span class="mono">TRADING STRATEGY RESEARCH &amp; VALIDATION</span><h2 class="h3">FortaFlow</h2>
@@ -2164,6 +2166,11 @@ const Projects = () => {
           <p>A crypto-only market-monitoring product for Spot and linear perpetuals. It combines volume-anomaly evidence, liquidity qualification, related-alert grouping and Telegram/Mini App delivery. User-authored rule alerts are an approved next capability, not yet implemented.</p>
           <span class="core-product-status">Telegram/Mini App runtime deployed · market-data and strategy gates remain</span>
         </article>
+      </div>
+      <div class="pj-grid" style="margin-top:22px">
+        <div class="pj-cell"><h3 class="h3">My role — FortaFlow</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Product discovery, PRD, user journeys, requirements, acceptance criteria, prioritisation, UX and architecture decisions. I also use AI-assisted development to prototype and test ideas. Quantitative reliability and reproducible-backtesting work has merged; the full product remains in staged development.</p></div>
+        <div class="pj-cell"><h3 class="h3">My role — SYNODOS</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Defined the product's contract-matching rules, separate strategy workflows, fee-aware decision requirements, central risk controls, and immutable paper-trade reporting. The main-branch foundation is local and synthetic; live venue data, hosting and execution are not claimed.</p></div>
+        <div class="pj-cell"><h3 class="h3">My role — SPATIUM</h3><p class="body" style="margin-top:10px;font-size:var(--fs-sm)">Set the crypto-only product boundary and shaped anomaly, liquidity, timeframe, alert-grouping, delivery and validation requirements. The Telegram/Mini App runtime is deployed; strategy validation and data-rights approval remain separate gates.</p></div>
       </div>
       <div class="pd-cta-strip">
         <div><strong>How I made the product calls</strong><p class="sm">Scope boundaries, trade-offs, deferred features, technical decisions and current evidence for all three products.</p></div>
@@ -2469,8 +2476,8 @@ const Thinking = () => `
 /* --- Skills -------------------------------------------------------------- */
 const Skills = () => `
   ${PageHead({n:'07',label:'skills',kicker:'capability',
-    h:'What I work with.',
-    lede:'Six areas: technical work, product delivery, growth, operations, analytics, and community/customer experience. Grouped by what the work needs rather than by how well I know each tool.'})}
+    h:'Technical product management, product delivery, and the tools behind the work.',
+    lede:'Capabilities are grouped by how I apply them: technical product definition, strategy and delivery, prototyping, analytics, growth, and customer/operational systems. Tools are listed separately from product disciplines.'})}
 
   <section class="shell sect">
     <div class="grid">
