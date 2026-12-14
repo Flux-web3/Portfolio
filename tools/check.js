@@ -223,6 +223,17 @@ if (!rendered.Resume || !rendered.Resume.includes('community-resume.html'))
   fail('Résumé page must link to the Community Management web résumé');
 
 
+
+/* --- full-site metadata and stale-status audit ---------------------------- */
+if (!/twitter:title" content="Olamide Olanipekun \| Technical Product Manager &amp; Product Builder"/.test(html))
+  fail('Twitter title must match the current portfolio positioning');
+if (!/twitter:description" content="[^"]*FortaFlow, SYNODOS and SPATIUM/.test(html))
+  fail('Twitter description must mention the three current product case studies');
+if (/coding\/build work is paused|build is currently paused|build paused/i.test(html))
+  fail('Outdated FortaFlow paused-build wording remains on a page');
+if (!/Technical Product Manager and Product Builder/.test(html.slice(0,html.indexOf('</head>'))))
+  fail('Structured person metadata must match the current product-management positioning');
+
 /* --- cross-page product and experience status consistency ---------------- */
 if (/Coding\/build work is currently paused|Build currently paused/.test(html))
   fail('FortaFlow copy still says development is paused');
