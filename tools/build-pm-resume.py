@@ -241,7 +241,7 @@ story.append(KeepTogether([
     Spacer(1,2)
 ]))
 story.append(KeepTogether([
-    P("Tourist | TS Academy Capstone", "ProjectTitle"),
+    P("Capstone", "ProjectTitle"),
     P("Ran discovery and a 19-response traveller survey, prioritised P0/P1/P2 scope and built a React/TypeScript browser prototype for travel planning, budgeting and itinerary organisation. Itinerary drafts use seeded templates.")
 ]))
 
