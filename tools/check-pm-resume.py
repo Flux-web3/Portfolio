@@ -1,133 +1,92 @@
 #!/usr/bin/env python3
-"""Validate the committed PM PDF and the current generated build."""
+"""Validate generated and committed two-page Product Manager résumé PDFs."""
 from pathlib import Path
 import sys
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 COMMITTED = ROOT / "Olamide-Olanipekun-Product-Manager.pdf"
-ARGS = [arg for arg in sys.argv[1:] if arg != "--generated-only"]
-GENERATED = Path(ARGS[0]) if ARGS else COMMITTED
+args = [a for a in sys.argv[1:] if a != "--generated-only"]
+GENERATED = Path(args[0]) if args else COMMITTED
 GENERATED_ONLY = "--generated-only" in sys.argv[1:]
+LINKS = {
+    "https://www.linkedin.com/in/olanipekun-olamide-flux-939a34235/",
+    "https://olamide-olanipekun.vercel.app/#/",
+    "https://github.com/Flux-web3",
+    "https://t.me/king_flux",
+}
+REQUIRED = [
+    "OLAMIDE OLANIPEKUN", "TECHNICAL PRODUCT MANAGER",
+    "4+ years of hands-on product and project management", "7+ years", "$30M+", "40%", "30%",
+    "YNX", "Apr 2025", "May 2026", "Product Manager & Growth Lead",
+    "Dextopus", "Aug 2025", "Feb 2026",
+    "Deserialise.xyz", "Apr 2024", "May 2025", "Eclipse chain launch", "Asia",
+    "largest user region", "activation improvement",
+    "Debonk Bot", "eight-person team",
+    "Limitless Prop Firm", "Sep 2022", "Dec 2023", "5,000 members",
+    "six-person community team", "two-person website-support team",
+    "Betboom", "Jan 2020", "Sep 2021", "50,000 members",
+    "FortaFlow", "SYNODOS", "SPATIUM", "Tourist",
+    "no live order execution", "synthetic markets", "market-data rights",
+    "University of Lagos", "B.Sc. (Ed.), Mathematics and Education", "Second Class Upper",
+]
+EXCLUDED = [
+    "flux.fx05@gmail.com", "Lagos, Nigeria", "$39M", "39M+",
+    "Build is paused", "build paused", "coding/build work is currently paused",
+    "Community & Customer Support Specialist", "CGPA", "50% reduction",
+]
 
-def read_pdf(path: Path):
+def inspect(path: Path) -> str:
     if not path.is_file():
         raise SystemExit(f"FAIL: missing PDF: {path}")
-    reader = PdfReader(str(path))
+    reader = PdfReader(str(path), strict=True)
     if len(reader.pages) != 2:
-        raise SystemExit(f"FAIL: {path.name} must be two pages; got {len(reader.pages)}")
-    page_texts = []
-    for page_number, page in enumerate(reader.pages, start=1):
+        raise SystemExit(f"FAIL: {path.name} must be exactly 2 pages; got {len(reader.pages)}")
+    texts, links = [], set()
+    for i, page in enumerate(reader.pages, start=1):
         width, height = float(page.mediabox.width), float(page.mediabox.height)
         if abs(width - 595.276) > 1 or abs(height - 841.89) > 1:
-            raise SystemExit(f"FAIL: {path.name} page {page_number} is not A4")
-        page_text = " ".join((page.extract_text() or "").split())
-        if not page_text:
-            raise SystemExit(f"FAIL: {path.name} page {page_number} has no extractable text")
+            raise SystemExit(f"FAIL: {path.name} page {i} is not A4")
+        value = " ".join((page.extract_text() or "").split())
+        if not value:
+            raise SystemExit(f"FAIL: page {i} has no selectable text")
         samples = []
         def collect(text, cm, tm, font_dict, font_size):
             if text.strip():
-                try:
-                    samples.append((float(font_size), len(text.strip())))
-                except (TypeError, ValueError):
-                    pass
+                try: samples.append((float(font_size), len(text.strip())))
+                except (TypeError, ValueError): pass
         page.extract_text(visitor_text=collect)
-        total_chars = sum(count for _, count in samples)
-        readable_chars = sum(count for size, count in samples if size >= 10.0)
-        if not total_chars or readable_chars / total_chars < 0.65:
-            raise SystemExit(f"FAIL: {path.name} page {page_number} does not use the required larger 10 pt principal typography")
-        page_texts.append(page_text)
-    page_two_text = page_texts[1].casefold()
-    page_two_header = "olamide olanipekun | product manager résumé"
-    header_end = page_two_text.find(page_two_header)
-    page_two_content = (
-        page_two_text[header_end + len(page_two_header):].lstrip()
-        if header_end >= 0 else page_two_text.lstrip()
-    )
-    valid_page_two_starts = (
-        "product manager | deserialize",
-        "product manager & growth operations lead | limitless prop firm",
-    )
-    if not page_two_content.startswith(valid_page_two_starts):
-        raise SystemExit(
-            f"FAIL: {path.name} page 2 must begin with a complete Deserialize or Limitless role. "
-            f"Page 2 starts: {page_two_content[:260]}"
-        )
-    expected_links = {
-        "https://www.linkedin.com/in/olanipekun-olamide-flux-939a34235/",
-        "https://olamide-olanipekun.vercel.app/#/",
-        "https://github.com/Flux-web3",
-        "https://t.me/king_flux",
-        "https://www.datacamp.com/completed/statement-of-accomplishment/course/d2b403c9775c6f044933a0f0c04b995599f52745",
-        "https://www.datacamp.com/completed/statement-of-accomplishment/course/639e3d23f56331e4778550bfe3a969aad4971fcc",
-        "https://www.datacamp.com/completed/statement-of-accomplishment/course/65fee3ea851aa182dd6c8d6487c9c8d04182cf49",
-    }
-    actual_links = {
-        str(a.get_object().get("/A", {}).get("/URI"))
-        for page in reader.pages for a in (page.get("/Annots") or [])
-        if a.get_object().get("/A", {}).get("/URI")
-    }
-    if actual_links != expected_links:
-        missing_links = expected_links - actual_links
-        unexpected_links = actual_links - expected_links
-        details = []
-        if missing_links:
-            details.append("missing: " + "; ".join(sorted(missing_links)))
-        if unexpected_links:
-            details.append("unexpected: " + "; ".join(sorted(unexpected_links)))
-        raise SystemExit(f"FAIL: {path.name} clickable link audit failed: " + " | ".join(details))
-    extracted = " ".join(page_texts)
-    if "flux.fx05@gmail.com" not in extracted:
-        raise SystemExit(f"FAIL: {path.name} must show the email address as readable text")
-    if "FortaFlow | Independent Product Builder" not in extracted:
-        raise SystemExit(f"FAIL: {path.name} must retain FortaFlow build experience as plain text")
-    return " ".join(page_texts)
-
-required = [
-    "Olamide Olanipekun",
-    "4+ years of hands-on PM experience",
-    "7+ years",
-    "$30M+", "40%", "30%",
-    "YNX | Apr 2025 - May 2026",
-    "Built and owned the YNX community from scratch",
-    "sourced moderators",
-    "Sourced marketing talent and developers",
-    "Dextopus | Aug 2025 - Feb 2026",
-    "Debonk Bot | Jun 2025 - Jan 2026",
-    "Deserialize | Apr 2024 - May 2025",
-    "Limitless Prop Firm | May 2022 - Dec 2023",
-    "Gotabit | Feb 2021 - Oct 2022",
-    "Betboom | Jan 2020 - Sep 2021",
-    "FortaFlow | Independent Product Builder",
-    "intermediate retail crypto and forex traders",
-    "Build is paused; it is not shipped",
-    "manual/CSV journaling",
-    "B.Sc.Ed., Mathematics and Education", "University of Lagos", "Second Class Upper",
-]
-stale = (
-    "50% reduction in operational bottlenecks",
-    "in active development",
-    "futures, stock, and prop-firm traders",
-    "Dextopus Bridge",
-    "Community & Customer support specialist",
-    "CGPA",
-    "Completed 2026",
-    "3.8/5",
-)
+        total = sum(n for _, n in samples)
+        readable = sum(n for size, n in samples if size >= 10.0)
+        if not total or readable / total < 0.65:
+            raise SystemExit(f"FAIL: page {i} principal type is below the 10 pt readability threshold")
+        if any(ord(ch) < 32 and ch not in "\t\n\r" for ch in value):
+            raise SystemExit(f"FAIL: page {i} contains control characters")
+        texts.append(value)
+        for annotation in (page.get("/Annots") or []):
+            action = annotation.get_object().get("/A", {})
+            if action.get("/URI"):
+                links.add(str(action["/URI"]))
+    if links != LINKS:
+        raise SystemExit(f"FAIL: link audit mismatch; missing={LINKS-links}; unexpected={links-LINKS}")
+    text = " ".join(texts)
+    missing = [x for x in REQUIRED if x.casefold() not in text.casefold()]
+    if missing:
+        raise SystemExit("FAIL: PM résumé is missing current content: " + "; ".join(missing))
+    stale = [x for x in EXCLUDED if x.casefold() in text.casefold()]
+    if stale:
+        raise SystemExit("FAIL: PM résumé contains stale/private content: " + "; ".join(stale))
+    page2 = texts[1].casefold()
+    if "product manager & team lead" not in page2[:600] or "debonk bot" not in page2[:600]:
+        raise SystemExit("FAIL: page two should begin with the Debonk experience continuation")
+    if text.casefold().count("deserialise.xyz") != 1:
+        raise SystemExit("FAIL: Deserialise experience must appear once")
+    return text
 
 checks = (("generated", GENERATED),) if GENERATED_ONLY else (("committed", COMMITTED), ("generated", GENERATED))
 for label, path in checks:
-    text = read_pdf(path)
-    missing = [item for item in required if item.casefold() not in text.casefold()]
-    if missing:
-        raise SystemExit(f"FAIL: {label} PM PDF missing current facts: " + "; ".join(missing))
-    if chr(127) in text or any(ord(ch) < 32 and ord(ch) not in (9, 10, 13) for ch in text):
-        raise SystemExit(f"FAIL: {label} PM PDF contains control characters in its text layer")
-    found_stale = [item for item in stale if item.casefold() in text.casefold()]
-    if found_stale:
-        raise SystemExit(f"FAIL: {label} PM PDF contains excluded/stale statements: " + "; ".join(found_stale))
-
-if not GENERATED_ONLY and COMMITTED.resolve() != GENERATED.resolve() and COMMITTED.read_bytes() != GENERATED.read_bytes():
-    raise SystemExit("FAIL: committed Product Manager PDF differs from the canonical generated output. Regenerate and commit the PDF with tools/build-pm-resume.py.")
-
-print("PASS: " + ("generated " if GENERATED_ONLY else "committed and generated ") + "PM PDF(s) are two-page A4 with all seven role dates, YNX community ownership and sourcing, metrics, Limitless full-date exception, FortaFlow scope/status, and the degree, institution, and Second Class Upper classification verified.")
+    inspect(path)
+    if not GENERATED_ONLY and label == "generated" and COMMITTED.resolve() != GENERATED.resolve():
+        if COMMITTED.read_bytes() != GENERATED.read_bytes():
+            raise SystemExit("FAIL: committed PM PDF differs from canonical generated output")
+print("PASS: Product Manager résumé is exactly two A4 pages, ATS-readable, includes the updated role history and product portfolio, uses the correct $30M+ Deserialise figure, and omits personal email/home location.")
