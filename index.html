@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olamide Olanipekun | Product, Community &amp; Growth</title>
-<meta name="description" content="Product/project manager with 4+ years hands-on PM experience within 7+ years across operations, growth marketing, Web3 communities, customer support/CX, and trading.">
+<title>Olamide Olanipekun | Technical Product Manager &amp; Product Builder</title>
+<meta name="description" content="Technical Product Manager and product builder working across product strategy, engineering, analytics, growth and operations. Explore FortaFlow, SYNODOS and SPATIUM product case studies.">
 <meta name="author" content="Olamide Olanipekun">
 <meta name="theme-color" content="#0E1011">
 <!-- SITE URL: every absolute URL below, plus robots.txt and sitemap.xml, uses
@@ -15,8 +15,8 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Olamide Olanipekun">
-<meta property="og:title" content="Olamide Olanipekun | Product, Community &amp; Growth">
-<meta property="og:description" content="4+ years hands-on product/project management within 7+ years across product, operations, growth marketing, community management, customer support/CX, and trading.">
+<meta property="og:title" content="Olamide Olanipekun | Technical Product Manager &amp; Product Builder">
+<meta property="og:description" content="4+ years hands-on product/project management within 7+ years across product, operations, growth marketing, community management, customer support/CX, and trading. Explore FortaFlow, SYNODOS and SPATIUM product decisions.">
 <meta property="og:url" content="https://olamide-olanipekun.vercel.app/">
 <!-- og:image must be absolute — Facebook, LinkedIn, X and Slack all refuse to
      resolve a relative path, and the card silently renders with no image. -->
@@ -25,14 +25,14 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Olamide Olanipekun — Product, Web3 Community Growth, Customer Experience and Operations.">
+<meta property="og:image:alt" content="Olamide Olanipekun — Technical Product Manager and product builder across strategy, engineering, analytics, growth and operations.">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Olamide Olanipekun | Product, Community &amp; Growth">
-<meta name="twitter:description" content="4+ years hands-on product/project management within 7+ years across product, operations, growth marketing, Web3 community, customer support/CX, and trading.">
+<meta name="twitter:title" content="Olamide Olanipekun | Technical Product Manager &amp; Product Builder">
+<meta name="twitter:description" content="Technical product management and hands-on building across strategy, engineering, analytics, growth and operations. Explore FortaFlow, SYNODOS and SPATIUM.">
 <meta name="twitter:image" content="https://olamide-olanipekun.vercel.app/twitter-card.png">
-<meta name="twitter:image:alt" content="Olamide Olanipekun — Product, Web3 Community Growth, Customer Experience and Operations.">
+<meta name="twitter:image:alt" content="Olamide Olanipekun — Technical Product Manager and product builder across strategy, engineering, analytics, growth and operations.">
 <meta name="twitter:creator" content="@King_flux_">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,8 +48,8 @@
   "@type": "Person",
   "name": "Olamide Olanipekun",
   "url": "https://olamide-olanipekun.vercel.app/",
-  "jobTitle": "Product & Project Management; Web3 Community Management",
-  "description": "Product and community professional spanning product management, growth marketing, community operations, customer support, analytics, and trading in Web3 and fintech.",
+  "jobTitle": "Technical Product Manager and Product Builder",
+  "description": "Technical product manager and product builder working across product strategy, engineering, analytics, growth and operations, including AI-assisted Web3 and fintech products.",
   "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
   "email": "flux.fx05@gmail.com",
   "sameAs": [
@@ -59,7 +59,7 @@
     "https://t.me/king_flux"
   ],
   "knowsAbout": ["Product Management","Project Management","Product Strategy","Product Operations","Growth Marketing","Community Management","Customer Support","Customer Experience","Discord","Telegram","Zendesk","Product Analytics","SQL","Automation","Fintech","Trading","Web3"],
-  "worksFor": { "@type": "Organization", "name": "FortaFlow" },
+  "hasOccupation": { "@type": "Occupation", "name": "Technical Product Manager and Product Builder" },
   "alumniOf": {
     "@type": "CollegeOrUniversity",
     "name": "University of Lagos",
@@ -732,6 +732,9 @@ html.no-motion .page,html.no-motion [data-reveal],html.no-motion .hero-h1 .ln > 
    ============================================================ */
 @media (max-width:1120px){
   :root{--rail:120px}
+  /* Nine primary links need the mobile sheet before the desktop header gets tight. */
+  .burger{display:grid}
+  .nav,.nav-cta{display:none}
   .nav-a{padding:8px 8px;font-size:.845rem}
 }
 @media (max-width:980px){
@@ -820,6 +823,48 @@ html.no-motion .page,html.no-motion [data-reveal],html.no-motion .hero-h1 .ln > 
   a{color:#111!important}
   .panel,.panel-flat{border-color:#ddd!important;background:#fff!important}
 }
+
+/* Product portfolio and decision log */
+.core-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.core-product-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px;border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color var(--t-fast),transform var(--t-fast),background var(--t-fast)}
+.core-product-card:hover{border-color:var(--text-2);transform:translateY(-2px);background:var(--surface-2)}
+.core-product-card h3,.core-product-card h2{margin:0;font-size:clamp(1.5rem,2.4vw,2rem)}
+.core-product-card p{margin:0;color:var(--text-2);font-size:var(--fs-sm);line-height:1.7}
+.core-product-card .mono{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.core-product-ff{border-top:2px solid var(--ff)}.core-product-syn{border-top:2px solid var(--accent)}.core-product-spa{border-top:2px solid var(--accent-2,var(--ff-hi))}
+.core-product-status{margin-top:auto;padding-top:8px;color:var(--muted);font-size:var(--fs-xs);line-height:1.5}
+.pd-cta-strip{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:18px;padding:20px 22px;border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface)}
+.pd-cta-strip p{margin:5px 0 0;max-width:64ch}
+.pd-intro,.pd-closing{padding:clamp(24px,4vw,42px);border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface)}
+.pd-intro>.mono,.pd-closing>.mono{display:block;margin-bottom:14px;color:var(--muted);font-size:10px;letter-spacing:.14em}
+.pd-intro>h2{max-width:28ch}.pd-intro>.body{max-width:76ch;margin-top:18px}
+.pd-principle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.pd-principle-grid>div{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--surface-2)}
+.pd-k{display:block;color:var(--muted);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase}
+.pd-principle-grid strong{font-size:var(--fs-md)}.pd-principle-grid p{margin:0;color:var(--text-2);font-size:var(--fs-sm);line-height:1.6}
+.pd-boundary-note{margin-top:20px;padding:16px 18px;border-left:2px solid var(--accent);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-sm);line-height:1.65}
+.pd-product{overflow:hidden;border:1px solid var(--line-soft);border-radius:var(--r-lg);background:var(--surface)}
+.pd-product-head{padding:clamp(22px,3.6vw,38px);border-bottom:1px solid var(--line-soft)}
+.pd-ff .pd-product-head{border-top:2px solid var(--ff)}.pd-syn .pd-product-head{border-top:2px solid var(--accent)}.pd-spa .pd-product-head{border-top:2px solid var(--accent-2,var(--ff-hi))}.pd-shared .pd-product-head{border-top:2px solid var(--line)}
+.pd-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pd-eyebrow .mono{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.pd-status{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--text-2);font-size:var(--fs-xs)}
+.pd-product-head>.display{margin-top:22px;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.04em}
+.pd-deck{max-width:80ch;margin-top:12px;color:var(--text-2);font-size:var(--fs-md);line-height:1.75}
+.pd-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.pd-facts>div{min-width:0;padding:14px;border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--surface-2)}
+.pd-facts strong{display:block;margin-top:7px;font-size:var(--fs-sm);line-height:1.5}
+.pd-details{display:grid;gap:10px;padding:18px}.pd-details details{border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--surface-2)}
+.pd-details summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;cursor:pointer;list-style:none;color:var(--text);font-weight:600;font-size:var(--fs-sm)}
+.pd-details summary::-webkit-details-marker{display:none}.pd-details summary::after{content:"+";flex:0 0 auto;color:var(--muted);font-size:20px;font-weight:400}.pd-details details[open]>summary::after{content:"−"}
+.pd-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-md)}
+.pd-detail-body{padding:0 20px 22px;color:var(--text-2);font-size:var(--fs-sm);line-height:1.75}.pd-detail-body h3{margin:20px 0 7px;color:var(--text);font-size:var(--fs-md)}.pd-detail-body h3:first-child{margin-top:5px}
+.pd-detail-body p{margin:9px 0}.pd-list{display:grid;gap:10px;padding-left:20px;margin:8px 0 0}.pd-list li{padding-left:3px}
+.pd-shared-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft)}.pd-shared-grid article{padding:22px;background:var(--surface)}.pd-shared-grid h3{font-size:var(--fs-md)}.pd-shared-grid p{margin-top:10px;color:var(--text-2);font-size:var(--fs-sm);line-height:1.7}
+.pd-closing h2{max-width:28ch}.pd-closing p{max-width:78ch;margin-top:14px}.pd-closing .btn{margin-top:22px}
+@media(max-width:1100px){.core-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.core-product-grid,.pd-principle-grid,.pd-shared-grid{grid-template-columns:1fr}.pd-cta-strip{align-items:flex-start;flex-direction:column}.pd-facts{grid-template-columns:1fr 1fr}.pd-details{padding:10px}.pd-detail-body{padding:0 15px 18px}}
+@media(max-width:420px){.pd-facts{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -921,14 +966,15 @@ const activeSocials = () => Object.values(SOCIALS).filter(s => s.url && s.primar
 const activeContacts = () => activeSocials().filter(s => s.contact !== false);
 
 const NAV = [
-  { path:'/',         n:'01', label:'Home',            title:'Olamide Olanipekun | Product, Community & Growth' },
-  { path:'/about',    n:'02', label:'About',           title:'About — Olamide Olanipekun' },
-  { path:'/experience',n:'03',label:'Experience',      title:'Experience — Olamide Olanipekun' },
-  { path:'/projects', n:'04', label:'Projects',        title:'Projects — Olamide Olanipekun' },
-  { path:'/thinking', n:'05', label:'Product Thinking',title:'Product Thinking — Olamide Olanipekun', short:'Thinking' },
-  { path:'/skills',   n:'06', label:'Skills',          title:'Skills — Olamide Olanipekun' },
-  { path:'/resume',   n:'07', label:'Résumé',          title:'Résumé — Olamide Olanipekun' },
-  { path:'/contact',  n:'08', label:'Contact',         title:'Contact — Olamide Olanipekun' }
+  { path:'/',                   n:'01', label:'Home',              title:'Olamide Olanipekun | Technical Product Manager & Product Builder' },
+  { path:'/about',              n:'02', label:'About',             title:'About — Olamide Olanipekun' },
+  { path:'/experience',        n:'03', label:'Experience',        title:'Experience — Olamide Olanipekun' },
+  { path:'/projects',           n:'04', label:'Projects',          title:'Projects — Olamide Olanipekun' },
+  { path:'/product-decisions',  n:'05', label:'Product decisions', title:'Product decisions — Olamide Olanipekun', short:'Decisions' },
+  { path:'/thinking',           n:'06', label:'Product Thinking',  title:'Product Thinking — Olamide Olanipekun', short:'Thinking' },
+  { path:'/skills',             n:'07', label:'Skills',            title:'Skills — Olamide Olanipekun' },
+  { path:'/resume',             n:'08', label:'Résumé',            title:'Résumé — Olamide Olanipekun' },
+  { path:'/contact',            n:'09', label:'Contact',           title:'Contact — Olamide Olanipekun' }
 ];
 
 /* Order is the message. Technical product management leads; growth and operations
@@ -992,10 +1038,10 @@ const EXPERIENCE = [
   {
     org:'FortaFlow', role:'Founder', when:'Jul 2026 – Present', current:true,
     engagement:'Part-time', mode:'Remote',
-    summary:'Founder leading product discovery, product direction, UX, architecture, requirements, and MVP planning for a trading-strategy research and validation product. Coding/build work is currently paused.',
+    summary:'Founder leading product discovery, product direction, UX, architecture, requirements, and staged development for an AI-assisted trading-strategy research and validation product.',
     detail:[
       'Defined the product problem, target user, value proposition, scope, and activation hypothesis through product discovery and research.',
-      'Led the PRD, user journeys, requirements, acceptance criteria, prioritisation, UX, architecture, and MVP planning. Coding/build work is currently paused; this is documented product design, not a released or production-ready system.'
+      'Led the PRD, user journeys, requirements, acceptance criteria, prioritisation, UX, architecture, and MVP planning. Quantitative reliability and reproducible-backtesting work has merged; Strategy Builder, bounded MAVI provider qualification and the managed MetaTrader gateway remain staged work. The full product is not yet a production release.'
     ],
     focus:['Product discovery','UX','Product architecture','MVP development','Start-up leadership','Software product management','AI-assisted development'],
     link:'/projects'
@@ -1132,14 +1178,14 @@ const CLIENTS = {
 };
 
 const PROJECTS = {
-  /* Current source of truth: canonical FortaFlow PRD, MVP scope and roadmap,
-     reconciled 2026-11-04. Public copy distinguishes the crypto/forex MVP from
-     Later and Conditional capabilities; coding/build work is paused, not released. */
+  /* Current source of truth: FortaFlow PRD, MVP scope and roadmap, reconciled
+     through 2026-12-13. Public copy separates current scope, deferred roadmap and
+     implementation evidence; no complete production release is claimed. */
   fortaflow:{
     name:'FortaFlow', category:'Trading-strategy research & validation', flagship:true,
     tagline:'Define. Test. Validate.',
-    status:'Build status: currently paused. Product scope, requirements, architecture, and MVP planning are documented; FortaFlow is not shipped or production-ready.',
-    summary:'A trading-strategy research and validation product scoped for intermediate retail crypto and forex traders. It helps users turn trading ideas into explicit, versioned rules, run reproducible historical backtests, review performance and risk, and compare manual/CSV-recorded execution. The MVP does not place, modify, or close live orders.',
+    status:'Status: staged development. Quantitative reliability and reproducible-backtesting work has merged; the Strategy Builder and bounded MAVI work remain in staged development. FortaFlow is not a complete production release.',
+    summary:'An AI-assisted trading-strategy research and validation platform for crypto and forex traders. It turns ideas into explicit, versioned rules, supports reproducible automated and manual historical testing, reviews risk and performance, and compares recorded execution. Its read-only Market Intelligence scope includes crypto VIE and bounded MAVI coverage for EURUSD, XAUUSD and XAGUSD. The MVP has no live order execution.',
     problem:[
       'Most traders have strategies. Very few have systems that can be measured, tested, and executed. Setups are described in words like "strong momentum" or "clean structure" that cannot be reliably tested, and a headline win rate can hide poor expectancy, deep drawdowns, long losing streaks, overfitting, and sensitivity to costs.',
       'Live trading then drifts from the backtest — slippage, missed entries, spreads, early exits, rule violations — and the workflow is split across charts, execution, journaling, analytics, backtesting, and alerts. Traders end up believing one thing creates their edge while the data says another.'
@@ -1185,7 +1231,7 @@ const PROJECTS = {
       'PRD, user journeys, requirements, acceptance criteria, prioritised backlog, and product delivery planning.',
       'Product architecture and UX design for strategy authoring, immutable versioning, historical backtesting, risk review, journaling, onboarding, and settings.',
       'Integration research and requirements for licensed market data and potential read-only connectors; no connector is presented as supported until it passes end-to-end verification.',
-      'Brand and visual identity direction, product prototyping, and earlier hands-on build work using AI-assisted development. Current coding/build work is paused.'
+      'Brand and visual identity direction, product prototyping, and hands-on build work using AI-assisted development. Quantitative reliability and reproducible-backtesting work has merged; the Strategy Builder and bounded MAVI provider qualification remain staged work.'
     ],
     learned:[
       { h:'Scope discipline is the whole game', p:'The MVP is deliberately narrower than the full product vision: make strategy definition, versioning, backtesting, risk review, and journaling useful before adding advanced intelligence or execution.' },
@@ -1729,7 +1775,7 @@ const Home = () => `
         </div>
         <dl class="hero-meta">
           <div><dt>Based in</dt><dd>${PROFILE.location} · ${PROFILE.relocation.replace('Open','open')}</dd></div>
-          <div><dt>Currently</dt><dd>Founder — <a href="#/projects">FortaFlow</a> (part-time, build paused)</dd></div>
+          <div><dt>Currently</dt><dd>Founder — <a href="#/projects">FortaFlow</a> (part-time; staged development)</dd></div>
           <div><dt>Open to</dt><dd>Product, community and growth roles · remote or hybrid</dd></div>
         </dl>
       </div>
@@ -1804,28 +1850,35 @@ const Home = () => `
     <div class="grid">
       ${Rail('04','work')}
       <div class="col">
-        ${SectionHeader({label:'Selected work',h:'What I have been building.'})}
-        <div style="margin-top:28px">
-          ${ProjectCard({name:PROJECTS.fortaflow.name,cat:PROJECTS.fortaflow.category,ff:true,
-            p:PROJECTS.fortaflow.summary,
-            more:'MVP scope: define and confirm crypto/forex strategy rules, save immutable versions, run reproducible historical backtests, review performance and risk, and record trades manually or by CSV. Live execution is excluded; advanced analytics and monitoring are later-phase work.',
-            tags:PROJECTS.fortaflow.tags,cta:'Read the case study',href:'/projects',
-            aria:'FortaFlow case study'})}
+        ${SectionHeader({label:'Selected product work',h:'Three products, three different problems.',sub:'Each product has a deliberately different customer, market boundary and level of autonomy.'})}
+        <div class="core-product-grid" style="margin-top:28px">
+          <a class="core-product-card core-product-ff" href="#/product-decisions">
+            <span class="mono">STRATEGY RESEARCH &amp; VALIDATION</span><h3 class="h3">FortaFlow</h3>
+            <p>Build, version, backtest and evaluate crypto/forex strategies, with a separate read-only market-intelligence layer.</p>
+            <span class="core-product-status">Staged development · no live execution</span>
+            <span class="pcard-more">Read product decisions ${ICON.ar()}</span>
+          </a>
+          <a class="core-product-card core-product-syn" href="#/product-decisions">
+            <span class="mono">PREDICTION-MARKET INTELLIGENCE</span><h3 class="h3">SYNODOS</h3>
+            <p>Evaluate prediction-market opportunities through separate probability/value and price-scalp workflows, risk controls and paper trading.</p>
+            <span class="core-product-status">Local foundation · paper only</span>
+            <span class="pcard-more">Read product decisions ${ICON.ar()}</span>
+          </a>
+          <a class="core-product-card core-product-spa" href="#/product-decisions">
+            <span class="mono">CRYPTO MARKET INTELLIGENCE</span><h3 class="h3">SPATIUM</h3>
+            <p>Monitor crypto Spot and linear-perpetual activity, qualify volume anomalies and deliver grouped alerts through Telegram and its Mini App.</p>
+            <span class="core-product-status">App runtime deployed · strategy validation gated</span>
+            <span class="pcard-more">Read product decisions ${ICON.ar()}</span>
+          </a>
         </div>
-        <div class="pcards" style="margin-top:16px">
-          ${ProjectCard({name:PROJECTS.tourist.name,cat:PROJECTS.tourist.category,p:PROJECTS.tourist.p,
-            more:PROJECTS.tourist.more,tags:PROJECTS.tourist.tags,cta:'See the capstone',href:'/projects',
-            aria:'Tourist, TS Academy capstone'})}
-          ${/* Tourist takes YNX's old slot, so the grid stays at two cards.
-               YNX is still on the Projects page (Other projects) and the résumé. */''}
-          ${PROJECTS.others.filter(p=>p.name==='Deserialize').map(p=>ProjectCard({...p,cta:'See projects'})).join('')}
+        <div class="mt-ml">
+          <a class="tlink" href="#/projects">All projects and prototypes ${ICON.ar()}</a>
+          <span class="sm" style="margin-left:16px">·</span>
+          <a class="tlink" href="#/product-decisions" style="margin-left:16px">Decisions, trade-offs and deferred scope ${ICON.ar()}</a>
         </div>
-        <div class="mt-ml"><a class="tlink" href="#/experience">All projects${ICON.ar()}</a></div>
       </div>
     </div>
   </section>
-
-
   <section class="shell sect">
     <div class="grid">
       ${Rail('—','community')}
@@ -1926,7 +1979,7 @@ const About = () => `
       <div class="col">
         ${SectionHeader({label:'The technical side',h:'I can move from an idea to a product structure, from a requirement to a prototype, and from a repetitive problem to an automated workflow.'})}
         <div class="measure mt-m">
-          <p class="body">This is the part of the job I would defend hardest. I have built product prototypes and automation workflows from scratch, and used AI-assisted development to make product ideas testable. FortaFlow is the current instance: I led its product discovery, requirements, UX, and architecture. Its build is currently paused, so I distinguish documented product design from functionality that has actually shipped.</p>
+          <p class="body">This is the part of the job I would defend hardest. I have built product prototypes and automation workflows from scratch, and used AI-assisted development to make product ideas testable. FortaFlow is the current instance: I led its product discovery, requirements, UX, and architecture. Quantitative reliability and reproducible-backtesting work has merged; the Strategy Builder, bounded MAVI provider qualification and managed MetaTrader gateway remain staged work. The full product is not yet a production release, so I distinguish implementation evidence from roadmap scope.</p>
           <p class="body">In a team that shows up as being useful in the engineering conversation rather than waiting for its output — reading the system before writing the requirement, understanding what an API can and cannot return before promising it in a spec, and knowing which technical shortcut is worth taking this quarter and which one becomes next year's rewrite.</p>
         </div>
         <div class="panel-flat mt-l">
@@ -2085,229 +2138,285 @@ const Experience = () => `
 
 /* --- Projects ------------------------------------------------------------ */
 const Projects = () => {
-  const f = PROJECTS.fortaflow;
   const t = PROJECTS.tourist;
   return `
   ${PageHead({n:'04',label:'projects',kicker:'selected work',
-    h:'Products, prototypes, and systems I have built.',
-    lede:'One flagship product-building project, my TS Academy capstone, and the product, growth, and automation work around them.'})}
+    h:'Products, prototypes and systems I have worked on.',
+    lede:'Three product builds, followed by a capstone and selected product, growth and operations work.'})}
 
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('01','flagship')}
-      <div class="col">
-        <article class="pj-hero">
-          <div class="pj-hero-top">
-            <div class="pcard-top" style="margin-bottom:16px">
-              <span class="mono">${f.category}</span>
-              <span class="chip chip-ff chip-m">Flagship</span>
-            </div>
-            <h2 class="display" style="font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.035em">Forta<span style="color:var(--ff)">Flow</span></h2>
-            <p class="mono" style="margin-top:12px;letter-spacing:.14em">${f.tagline}</p>
-            <p class="lede measure" style="margin-top:20px">${f.summary}</p>
-            <div class="note" style="margin-top:22px"><span>${f.status}</span></div>
-            <ul class="chips" style="margin-top:22px">${f.tags.map(t=>`<li class="chip chip-m">${t}</li>`).join('')}</ul>
-          </div>
-          <div class="pj-grid">
-            <div class="pj-cell">
-              <h3 class="h3">The problem</h3>
-              ${f.problem.map(p=>`<p class="body" style="margin-top:12px;font-size:var(--fs-sm)">${p}</p>`).join('')}
-            </div>
-            <div class="pj-cell">
-              <h3 class="h3">The product</h3>
-              ${f.product.map(p=>`<p class="body" style="margin-top:12px;font-size:var(--fs-sm)">${p}</p>`).join('')}
-            </div>
-          </div>
+  <section class="shell sect"><div class="grid">
+    ${Rail('01','product builds')}
+    <div class="col">
+      ${SectionHeader({label:'Product portfolio',h:'Different problems. Deliberate boundaries.',sub:'The product decision page goes deeper into choices, opportunity costs, exclusions and implementation status.'})}
+      <div class="core-product-grid" style="margin-top:28px">
+        <article class="core-product-card core-product-ff">
+          <span class="mono">TRADING STRATEGY RESEARCH &amp; VALIDATION</span><h2 class="h3">FortaFlow</h2>
+          <p>AI-assisted strategy authoring, immutable rule versions, automated and manual historical backtesting, risk/cost analysis, and comparison with manually recorded or CSV-imported trades. Market Intelligence is a separate read-only workflow: crypto VIE plus bounded FX/metals MAVI.</p>
+          <span class="core-product-status">Staged development · no live order execution</span>
+        </article>
+        <article class="core-product-card core-product-syn">
+          <span class="mono">PREDICTION-MARKET INTELLIGENCE</span><h2 class="h3">SYNODOS</h2>
+          <p>A prediction-market research and paper-trading application. Probability/value and price-scalp strategies remain distinct, with fee-aware expected value, central risk decisions and immutable pre-trade reports.</p>
+          <span class="core-product-status">Sprint 0 foundation · local only · paper trading</span>
+        </article>
+        <article class="core-product-card core-product-spa">
+          <span class="mono">CRYPTO MARKET INTELLIGENCE</span><h2 class="h3">SPATIUM</h2>
+          <p>A crypto-only market-monitoring product for Spot and linear perpetuals. It combines volume-anomaly evidence, liquidity qualification, related-alert grouping and Telegram/Mini App delivery. User-authored rule alerts are an approved next capability, not yet implemented.</p>
+          <span class="core-product-status">Telegram/Mini App runtime deployed · market-data and strategy gates remain</span>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('02','reasoning')}
-      <div class="col">
-        ${SectionHeader({label:'How I think about it',h:'The four decisions that shaped the product.'})}
-        <div class="proc mt-ml" style="border-top:0">
-          ${f.thinking.map((t,i)=>`
-            <div class="proc-i" data-reveal>
-              <div class="proc-n">${String(i+1).padStart(2,'0')}</div>
-              <div>
-                <h3 class="h3 proc-h">${t.h}</h3>
-                <p class="body measure" style="font-size:var(--fs-sm)">${t.p}</p>
-              </div>
-            </div>`).join('')}
-        </div>
+      <div class="pd-cta-strip">
+        <div><strong>How I made the product calls</strong><p class="sm">Scope boundaries, trade-offs, deferred features, technical decisions and current evidence for all three products.</p></div>
+        <a class="btn btn-p" href="#/product-decisions">Read product decisions ${ICON.ar()}</a>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('03','architecture')}
-      <div class="col">
-        ${SectionHeader({label:'Architecture',h:'How the system is laid out.',sub:'Modules grouped by delivery phase. This is documented product architecture, not evidence of implementation or release readiness; coding/build work is currently paused.'})}
-        <div class="arch mt-ml">
-          ${f.architecture.map(r=>`
-            <div class="arch-row">
-              <div class="arch-k">${r.k}</div>
-              <div class="arch-v">${r.items.map((it,j)=>`${j?'<span class="arch-flow" aria-hidden="true">·</span>':''}<span class="arch-b">${it}</span>`).join('')}</div>
-            </div>`).join('')}
+  <section class="shell sect"><div class="grid">
+    ${Rail('02','capstone')}
+    <div class="col">
+      ${SectionHeader({label:'Capstone prototype',h:'Tourist — travel planning, budgeting and trip organisation.'})}
+      <article class="pj-hero pj-hero-alt" style="margin-top:24px">
+        <div class="pj-hero-top">
+          <h2 class="h2">${t.name}</h2><p class="lede measure" style="margin-top:14px">${t.summary}</p>
+          <div class="note" style="margin-top:18px">${t.status}</div>
+          <ul class="chips" style="margin-top:18px">${t.tags.map(tag=>'<li class="chip chip-m">'+tag+'</li>').join('')}</ul>
         </div>
-        <div class="panel-flat" style="margin-top:20px">
-          <p class="mono" style="margin-bottom:14px">The loop, in order</p>
-          <div class="arch-v" style="padding:0">
-            ${f.loop.map((s,i)=>`${i?'<span class="arch-flow" aria-hidden="true">→</span>':''}<span class="arch-b">${s}</span>`).join('')}
-          </div>
-          <p class="sm mt-s" style="max-width:60ch">Every completed cycle should improve the strategy definition, the validation evidence, the trader's execution, or the understanding of where the edge lives. If a feature does not advance the loop, it is not an MVP feature.</p>
+        <div class="pj-grid">
+          <div class="pj-cell"><h3 class="h3">Problem</h3>${t.problem.map(p=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)">'+p+'</p>').join('')}</div>
+          <div class="pj-cell"><h3 class="h3">Research and prototype decisions</h3>${t.decisions.slice(0,3).map(d=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)"><strong>'+d.h+'</strong> — '+d.p+'</p>').join('')}</div>
         </div>
-      </div>
+      </article>
     </div>
-  </section>
+  </div></section>
 
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('04','experience')}
-      <div class="col">
-        ${SectionHeader({label:'Product experience',h:'The surfaces I designed.',sub:'Six core MVP surfaces scoped as one connected workflow; each remains a design artefact until implementation and verification.'})}
-        <div class="smap mt-ml">
-          ${f.surfaces.map((s,i)=>`
-            <div class="smap-i">
-              <div class="smap-n">${String(i+1).padStart(2,'0')}</div>
-              <div class="smap-l">${s.n}</div>
-              <div class="xs" style="margin-top:4px">${s.d}</div>
-            </div>`).join('')}
-        </div>
-        <div class="panel-flat" style="margin-top:20px">
-          <p class="mono" style="margin-bottom:14px">Current MVP scope</p>
-          <ul class="mvp-l">
-            ${f.mvp.map(m=>`<li><span class="mvp-k">${m.n}</span><span class="xs">${m.d}</span></li>`).join('')}
-          </ul>
-          <p class="sm mt-s" style="max-width:60ch">The current activation hypothesis is: Create Strategy → Confirm Rules → Save Version → Run Backtest → View Result/Risk Report. Strategy DNA, continuous live monitoring, and write-access execution are not MVP activation requirements.</p>
-        </div>
-      </div>
+  <section class="shell sect"><div class="grid">
+    ${Rail('03','other work')}
+    <div class="col">${SectionHeader({label:'Selected earlier work',h:'Product, growth and operations.'})}
+      <div class="pcards" style="margin-top:24px">${PROJECTS.others.map(item=>ProjectCard({...item,cta:'Ask me about this',href:'/contact'})).join('')}</div>
     </div>
-  </section>
-
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('05','contribution')}
-      <div class="col">
-        ${SectionHeader({label:'What I built',h:'My contribution.'})}
-        <ul style="margin-top:22px" class="measure">
-          ${f.built.map(b=>`<li class="cv-li" style="font-size:var(--fs-body)">${b}</li>`).join('')}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('06','learning')}
-      <div class="col">
-        ${SectionHeader({label:'What I learned',h:'Four things this project taught me.'})}
-        <div class="mx mt-ml">
-          ${f.learned.map(l=>`
-            <article class="mx-i"><h3 class="h3 mx-h" style="margin-top:0">${l.h}</h3><p class="mx-p">${l.p}</p></article>`).join('')}
-          <article class="mx-i" style="background:var(--surface)"><h3 class="h3 mx-h" style="margin-top:0;color:var(--accent)">What's next</h3>
-            <ul>${f.next.map(x=>`<li class="cv-li">${x}</li>`).join('')}</ul></article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="shell sect" id="capstone">
-    <div class="grid">
-      ${Rail('07','capstone')}
-      <div class="col">
-        <article class="pj-hero pj-hero-alt">
-          <div class="pj-hero-top">
-            <div class="pcard-top" style="margin-bottom:16px">
-              <span class="mono">${t.category}</span>
-              <span class="chip chip-a chip-m">Capstone</span>
-            </div>
-            <h2 class="display" style="font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.035em">${t.name}</h2>
-            <p class="mono" style="margin-top:12px;letter-spacing:.08em">${t.tagline}</p>
-            <p class="lede measure" style="margin-top:20px">${t.summary}</p>
-            <div class="note" style="margin-top:22px"><span>${t.status}</span></div>
-            <div class="btns" style="margin-top:22px">
-              <a class="btn btn-p" href="${t.live}" target="_blank" rel="noopener noreferrer">Open the prototype${ICON.ext()}<span class="sr">, opens in a new tab</span></a>
-              <a class="btn btn-s" href="${t.repo}" target="_blank" rel="noopener noreferrer">View the code${ICON.ext()}<span class="sr">, opens in a new tab</span></a>
-            </div>
-          </div>
-          <div class="pj-grid">
-            <div class="pj-cell">
-              <h3 class="h3">The problem</h3>
-              ${t.problem.map(p=>`<p class="body" style="margin-top:12px;font-size:var(--fs-sm)">${p}</p>`).join('')}
-            </div>
-            <div class="pj-cell">
-              <h3 class="h3">What the research found</h3>
-              <p class="body" style="margin-top:12px;font-size:var(--fs-sm)">${t.researchNote}</p>
-            </div>
-          </div>
-        </article>
-
-        <h3 class="mono" style="margin-top:clamp(34px,4vw,48px)">My contribution</h3>
-        <ul style="margin-top:14px" class="measure">
-          ${t.contribution.map(b=>`<li class="cv-li" style="font-size:var(--fs-body)">${b}</li>`).join('')}
-        </ul>
-
-        <h3 class="mono" style="margin-top:clamp(34px,4vw,48px)">The survey, in numbers</h3>
-        <div class="smap" style="margin-top:14px">
-          ${t.research.map(r=>`
-            <div class="smap-i">
-              <div class="smap-n">${r.v}</div>
-              <div class="xs" style="margin-top:6px">${r.l}</div>
-            </div>`).join('')}
-        </div>
-
-        <h3 class="mono" style="margin-top:clamp(34px,4vw,48px)">From research to scope</h3>
-        <div class="mx" style="margin-top:14px">
-          ${t.decisions.map(d=>`
-            <article class="mx-i"><h4 class="h3 mx-h" style="margin-top:0">${d.h}</h4><p class="mx-p">${d.p}</p></article>`).join('')}
-        </div>
-
-        <h3 class="mono" style="margin-top:clamp(34px,4vw,48px)">What the prototype does</h3>
-        <div class="smap" style="margin-top:14px">
-          ${t.features.map((s,i)=>`
-            <div class="smap-i">
-              <div class="smap-n">${String(i+1).padStart(2,'0')}</div>
-              <div class="smap-l">${s.n}</div>
-              <div class="xs" style="margin-top:4px">${s.d}</div>
-            </div>`).join('')}
-        </div>
-        <div class="panel-flat" style="margin-top:20px">
-          <p class="mono" style="margin-bottom:14px">Built with</p>
-          <ul class="chips">${t.stack.map(s=>`<li class="chip chip-m">${s}</li>`).join('')}</ul>
-          <p class="sm mt-s" style="max-width:62ch">${t.engineering}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="shell sect">
-    <div class="grid">
-      ${Rail('08','other work')}
-      <div class="col">
-        ${SectionHeader({label:'Other projects',h:'Product, growth, and automation work.'})}
-        <div class="pcards mt-ml">
-          ${PROJECTS.others.map(p=>ProjectCard({...p,cta:'Ask me about this',href:'/contact'})).join('')}
-          ${/* A FortaFlow card used to sit here, inside "Other projects", on the
-               same page as the FortaFlow case study — with a CTA reading "Back to
-               case study" that linked to the page you were already on, and a
-               category string ("AI + Trading + Product Infrastructure") that
-               contradicted the one in PROJECTS.fortaflow ("AI × Trading × Product
-               Analytics"). Two labels for one product, 1500px apart. Deleted:
-               three real cards beat four with one no-op. */''}
-        </div>
-      </div>
-    </div>
-  </section>`;
+  </div></section>`;
 };
 
-/* --- Product Thinking ---------------------------------------------------- */
+/* --- Product Decisions -------------------------------------------------- */
+const ProductDecisions = () => {
+  const head = PageHead({n:'05',label:'product decisions',kicker:'product strategy · 14 December 2026',
+    h:'The trade-offs behind the products.',
+    lede:'A decision record for FortaFlow, SYNODOS and SPATIUM: what each product is for, what I prioritised, what I deliberately left out, and what the current build evidence does — and does not — prove.'});
+  return head + `
+  <section class="shell sect"><div class="pd-intro">
+    <span class="mono">PRODUCT PORTFOLIO · DECISION LOG</span>
+    <h2 class="h2">Three distinct product jobs — not three versions of the same trading app.</h2>
+    <p class="body">FortaFlow helps traders test strategies. SYNODOS helps users evaluate prediction-market contracts and paper-trade decisions. SPATIUM monitors crypto-market activity and delivers alerts. Their overlap is selective, deliberate and governed by different data, risk and release boundaries.</p>
+    <div class="pd-principle-grid">
+      <div><span class="pd-k">FortaFlow</span><strong>Strategy evidence</strong><p>Can this rule survive reproducible testing and realistic costs?</p></div>
+      <div><span class="pd-k">SYNODOS</span><strong>Event-contract decisions</strong><p>Is the contract mispriced, executable on paper and within risk policy?</p></div>
+      <div><span class="pd-k">SPATIUM</span><strong>Crypto market activity</strong><p>Is activity real, liquid enough to matter and worth alerting on?</p></div>
+    </div>
+    <div class="pd-boundary-note"><strong>Portfolio principle:</strong> clear product boundaries over one oversized platform. Shared components are reused only where their contracts fit; data rights, strategy rules, financial authority and release decisions remain explicit.</div>
+  </div></section>
+
+  <section class="shell sect"><div class="pd-product pd-ff">
+    <header class="pd-product-head">
+      <div class="pd-eyebrow"><span class="mono">01 · STRATEGY RESEARCH &amp; VALIDATION</span><span class="pd-status">Staged development</span></div>
+      <h2 class="display">FortaFlow</h2>
+      <p class="pd-deck">An AI-assisted strategy research platform for crypto and forex traders. It turns ideas into explicit rules, reproducible tests, risk evidence and comparison with actual trading behaviour.</p>
+      <div class="pd-facts">
+        <div><span class="pd-k">Primary user</span><strong>Active discretionary and systematic traders</strong></div>
+        <div><span class="pd-k">Core promise</span><strong>Ideas → rules → tests → evidence</strong></div>
+        <div><span class="pd-k">Market scope</span><strong>Crypto, forex and bounded metals intelligence</strong></div>
+        <div><span class="pd-k">Execution boundary</span><strong>Read-only/simulated; no live order writes</strong></div>
+      </div>
+    </header>
+    <div class="pd-details">
+      <details open><summary>1. Product decisions and why I made them</summary><div class="pd-detail-body">
+        <h3>One traceable strategy lifecycle, not disconnected tools</h3>
+        <p>The workflow is strategy definition, rule confirmation, immutable versioning, historical testing, risk review, cost/stress analysis and comparison with manually recorded or CSV-imported execution. This connects the original rule, tested version and trader behaviour.</p>
+        <p><strong>Trade-off:</strong> an end-to-end workflow is slower and more demanding to build than a dashboard of independent features. I accepted the cost because a backtest without rule lineage, assumptions or execution comparison can create false confidence.</p>
+        <h3>Automated and manual historical backtesting are separate modes</h3>
+        <p>Automated backtests evaluate confirmed rules. Manual backtesting is a candle-by-candle historical session where the trader decides using only information available then; it is not a journal, CSV import or generic replay.</p>
+        <p><strong>Trade-off:</strong> two modes increase UX, state and evidence complexity; they keep systematic and discretionary testing honest.</p>
+        <h3>Deterministic quantitative authority; AI is an assistant</h3>
+        <p>The TypeScript Quant Engine is authoritative for fills, costs, position state and financial/statistical metrics. AI can draft proposed rules, clarify ambiguity and explain results; it cannot invent fills, calculate authoritative performance or silently change confirmed rules.</p>
+        <p><strong>Trade-off:</strong> more engine, schema and test work and less apparent AI magic, in exchange for reproducibility and auditability.</p>
+        <h3>Separate crypto VIE from bounded FX/metals MAVI</h3>
+        <p>Market Intelligence contains crypto VIE for Spot/perpetual markets and read-only MAVI for EURUSD, XAUUSD and XAGUSD. They need separate data semantics, provider qualification and baseline logic; crypto baselines are not reused for FX/metals.</p>
+        <p><strong>Trade-off:</strong> broader usefulness increases provider, unit, session, instrument-mapping and rights complexity. MAVI stays narrow at MVP instead of expanding to every FX pair, commodity, index or futures market.</p>
+        <h3>Read-only research before execution</h3>
+        <p>The MVP cannot place, amend, cancel or close live orders or manage real positions. Paper mode is simulation; actual execution can be recorded manually or by CSV.</p>
+        <p><strong>Trade-off:</strong> no one-click execution or automatic broker management, but testing, permissions and evidence mature independently of order routing and jurisdictional requirements.</p>
+        <h3>Own the MetaTrader connection rather than push infrastructure to customers</h3>
+        <p>The direction supersedes customer-run terminals, scripts, agents and VPS instructions, and rejects a paid per-account third-party bridge. The chosen direction is a FortaFlow-managed gateway and terminal workers; it is not yet complete.</p>
+        <p><strong>Trade-off:</strong> lower customer setup friction, but more central infrastructure and support responsibility.</p>
+      </div></details>
+      <details><summary>2. Features I deliberately excluded, dropped or deferred</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>Live order execution and real-position management:</strong> excluded from MVP; no order-write path or autonomous execution.</li>
+        <li><strong>Full Pine Script runtime:</strong> not included; support is limited to static analysis and controlled conversion where supported.</li>
+        <li><strong>Copy trading, social trading and a strategy marketplace:</strong> deferred until strategy evidence, quality controls and trust exist.</li>
+        <li><strong>Broad MAVI expansion:</strong> further FX pairs, metals, energy, indices, futures and advanced order-flow are later/conditional; MVP stays with EURUSD, XAUUSD and XAGUSD.</li>
+        <li><strong>Event Intelligence Engine:</strong> staged P1/P2 research, not MVP. Event Radar, event-to-asset relevance and Opportunity Watch need separate evidence and rights.</li>
+        <li><strong>AI-generated numerical facts:</strong> rejected as an authority.</li>
+        <li><strong>Customer-run MT5 agents/VPS and paid per-account bridges:</strong> superseded or rejected; managed-gateway replacement is not complete.</li>
+        <li><strong>Advanced quant and generic replay:</strong> deferred until the core lifecycle is reliable.</li>
+      </ul></div></details>
+      <details><summary>3. The opportunity costs and risks I accepted</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>Depth over breadth:</strong> more testing before adding markets means slower visible expansion.</li>
+        <li><strong>Read-only over automation:</strong> fewer conveniences but a smaller security/operating surface.</li>
+        <li><strong>Determinism over opaque AI:</strong> more engineering and testing but reproducible outcomes.</li>
+        <li><strong>Two intelligence domains:</strong> broader coverage but more providers and data contracts.</li>
+        <li><strong>Managed MT5 operations:</strong> less customer setup but central infrastructure/support ownership.</li>
+      </ul></div></details>
+      <details><summary>4. Current implementation evidence and limitations</summary><div class="pd-detail-body">
+        <p>Quantitative reliability and reproducible-backtesting work in PR #31 merged on 13 December 2026. Strategy Builder V1 (PR #30), MAVI instrument/rights work (PRs #32–#33) and the managed MetaTrader gateway (PR #34) remain staged, open workstreams.</p>
+        <p>The 2 December documentation audit recorded no provider approved for FortaFlow VIE or MAVI production use. Public API reachability, personal-use data or architecture design is not a commercial data licence.</p>
+        <p><strong>What this does not claim:</strong> a production-ready platform, approved commercial data feed, validated profitable strategy, live execution or completed managed MT5 gateway.</p>
+      </div></details>
+    </div>
+  </div></section>
+
+  <section class="shell sect"><div class="pd-product pd-syn">
+    <header class="pd-product-head">
+      <div class="pd-eyebrow"><span class="mono">02 · PREDICTION-MARKET INTELLIGENCE</span><span class="pd-status">Local foundation · paper only</span></div>
+      <h2 class="display">SYNODOS</h2>
+      <p class="pd-deck">A prediction-market research and paper-trading application. It assesses whether an event contract is attractive, whether depth and costs support the idea, and whether the decision fits a risk policy.</p>
+      <div class="pd-facts">
+        <div><span class="pd-k">Primary user</span><strong>Active prediction-market traders</strong></div>
+        <div><span class="pd-k">Core promise</span><strong>Evidence-led contract decisions</strong></div>
+        <div><span class="pd-k">Core strategies</span><strong>Probability/value and price scalp</strong></div>
+        <div><span class="pd-k">Execution boundary</span><strong>Observe and paper only</strong></div>
+      </div>
+    </header>
+    <div class="pd-details">
+      <details open><summary>1. Product decisions and why I made them</summary><div class="pd-detail-body">
+        <h3>Specialise in event contracts, not another general trading terminal</h3>
+        <p>Contract matching checks proposition, YES/NO outcome, threshold, observation window, timezone, reference index/oracle and resolution semantics — not just ticker or headline.</p>
+        <p><strong>Trade-off:</strong> narrower scope and matching work, but fewer false matches between contracts that appear similar and resolve differently.</p>
+        <h3>Keep Probability/Value and Price Scalp separate</h3>
+        <p>Probability/value starts with a user's probability estimate and calculates depth-weighted expected value after fees. Price scalp evaluates round-trip economics using entry asks, exit bids, both legs' fees and break-even. Each has separate rules, budget and reporting; scalp entries are off by default.</p>
+        <p><strong>Trade-off:</strong> two engines increase code and QA effort but preserve distinct theses, costs and risk assumptions.</p>
+        <h3>Central risk control and an immutable pre-trade report</h3>
+        <p>The risk service has final authority over eligibility and paper positions. A frozen, hashed Trade Decision Report is written before the simulated order; if it cannot be committed, the paper trade is blocked. Fills, exits and closure append to the same report.</p>
+        <p><strong>Trade-off:</strong> mandatory persistence can reject a trade when reporting is unavailable, but each simulated decision remains reconstructable.</p>
+        <h3>Paper-first; separate app login from venue authorisation</h3>
+        <p>The MVP has Observe and Paper modes only. SYNODOS has its own app account; it does not collect venue passwords or private keys. A future connection requires official, venue-specific authorisation and a no-withdrawal/no-transfer boundary.</p>
+        <p><strong>Trade-off:</strong> no real-money execution or direct account connection yet, but less security and asset-handling exposure.</p>
+        <h3>Use synthetic markets until source access and rights are resolved</h3>
+        <p>The main branch uses a deterministic mock adapter with fictional markets. This makes paper workflows repeatable but does not prove real market quality, live pricing or commercial display rights.</p>
+        <p><strong>Trade-off:</strong> predictable tests and fewer external dependencies at the cost of realism and live validation.</p>
+        <h3>Keep development and staging at zero cost</h3>
+        <p>The founder constraint is a $0 development/staging phase. Hosting remains local while free hosting/database options are not eligible or available for the product.</p>
+        <p><strong>Trade-off:</strong> no public staging link or external tester environment yet, but no hosting-term compromise or recurring spend before validation.</p>
+      </div></details>
+      <details><summary>2. Features I deliberately excluded, dropped or deferred</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>Live trading and connected venue accounts:</strong> no order-write API, wallet signing, custody or real-money portfolio management.</li>
+        <li><strong>Crypto Spot/perpetual execution:</strong> crypto data can be evidence for event forecasts; the instruments are not traded by SYNODOS.</li>
+        <li><strong>Native app, PWA installation and offline workflows:</strong> deferred; release target is mobile-first responsive web.</li>
+        <li><strong>Forecast scoring in the live workflow:</strong> Brier/log-loss/reliability scoring exists in the domain package but is not wired to stored forecasts.</li>
+        <li><strong>Resting-order queue position and full microstructure simulation:</strong> not currently simulated; paper fills can be more optimistic than live execution.</li>
+        <li><strong>Crypto Fundamental Intelligence Engine:</strong> news, catalysts, tokenomics, on-chain/flow and microstructure research is in an open build workstream, not merged or live.</li>
+        <li><strong>Hosted staging and managed email:</strong> deferred under the $0 constraint. Local password-reset output is not a production email service.</li>
+      </ul></div></details>
+      <details><summary>3. The opportunity costs and risks I accepted</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>Contract correctness over broad integrations:</strong> fewer enabled venues but clearer resolution semantics.</li>
+        <li><strong>Paper evidence over execution speed:</strong> slower real-money validation but lower security/operating risk.</li>
+        <li><strong>Synthetic determinism over live realism:</strong> repeatable tests without proof on live venue books.</li>
+        <li><strong>Zero cost over public testing:</strong> no hosted staging until a compliant, affordable path exists.</li>
+        <li><strong>Two strategy paths:</strong> more engineering to keep probability and execution assumptions separate.</li>
+      </ul></div></details>
+      <details><summary>4. Current implementation evidence and limitations</summary><div class="pd-detail-body">
+        <p>The main branch contains the Sprint 0 foundation: app account/session flows, synthetic market discovery, probability/value and paper workflows, paper portfolio ledger, central risk controls and frozen Trade Decision Reports. These capabilities are locally verified in the implementation log.</p>
+        <p>The CFIE/fundamental build and subsequent signal-intelligence work are in open pull requests; they are not merged into main or deployed. The repository README states nothing is deployed and market data is synthetic.</p>
+        <p><strong>What this does not claim:</strong> live venue integration, live data rights, real-money execution, hosted staging, completed CFIE or proven forecasting performance.</p>
+      </div></details>
+    </div>
+  </div></section>
+
+  <section class="shell sect"><div class="pd-product pd-spa">
+    <header class="pd-product-head">
+      <div class="pd-eyebrow"><span class="mono">03 · CRYPTO MARKET INTELLIGENCE</span><span class="pd-status">Application deployed · validation gated</span></div>
+      <h2 class="display">SPATIUM</h2>
+      <p class="pd-deck">A crypto-only market-monitoring and alert product built around the Volume Intelligence Engine. It detects unusual activity, assesses tradeability and delivers context — not a buy/sell recommendation for every volume spike.</p>
+      <div class="pd-facts">
+        <div><span class="pd-k">Primary user</span><strong>Active crypto Spot and linear-perpetual traders</strong></div>
+        <div><span class="pd-k">Core promise</span><strong>Activity → liquidity context → useful alerts</strong></div>
+        <div><span class="pd-k">Distribution</span><strong>Telegram bot and Mini App</strong></div>
+        <div><span class="pd-k">Execution boundary</span><strong>Read-only; no orders or custody</strong></div>
+      </div>
+    </header>
+    <div class="pd-details">
+      <details open><summary>1. Product decisions and why I made them</summary><div class="pd-detail-body">
+        <h3>Lock SPATIUM to crypto; remove the former multi-asset MAVI idea</h3>
+        <p>SPATIUM covers crypto Spot and linear perpetual markets only. FX, metals, commodities, equities, indices, broker CFDs, prediction markets and other non-crypto markets are out of scope. Its former MAVI expansion was removed; FortaFlow keeps separately governed FX/metals MAVI.</p>
+        <p><strong>Trade-off:</strong> narrower market scope, but no duplicated FortaFlow MAVI capability and more focused venue, instrument and rights work.</p>
+        <h3>Separate activity, tradeability and directional signal quality</h3>
+        <p>A volume surge shows activity changed; it does not prove direction or a good trade. The product separates anomaly detection from liquidity, spread/depth and later strategy qualification. An active market can still be too illiquid or expensive to trade.</p>
+        <p><strong>Trade-off:</strong> stricter filters suppress noisy alerts but may miss early moves and smaller assets. The design favours context over maximum alert count.</p>
+        <h3>Use multi-timeframe baselines without alerting on every raw interval</h3>
+        <p>User-facing windows begin at 30m and include 1h, 4h and 1d. Five-minute data is an underlying source/aggregation interval, not a default alert horizon. Starting baselines are approximately one week for 30m, two weeks for 1h, one month for 4h and 90 days for 1d, with editable ranges where supported.</p>
+        <p><strong>Trade-off:</strong> longer, slot-aligned history needs more ingestion, storage and quality controls. Five-minute user alerts were sacrificed to keep the surface focused and reduce noise.</p>
+        <h3>Group related exchange/timeframe alerts into one event</h3>
+        <p>Related activity for one asset should be grouped across venues and intervals, with prior-surge context, instead of sending a separate unconnected notification for every observation.</p>
+        <p><strong>Trade-off:</strong> correlation, deduplication and lifecycle updates are harder than a message per spike, but reduce alert fatigue.</p>
+        <h3>Telegram first; Mini App for inspection; WhatsApp later</h3>
+        <p>The bot is the notification surface; the Mini App provides richer market, watchlist, account and report experiences. WhatsApp is deferred until opt-in, templates, availability and costs are understood.</p>
+        <p><strong>Trade-off:</strong> Telegram dependence creates platform risk, but avoids building multiple channels before alert value is proven.</p>
+        <h3>Keep source rights and performance claims behind explicit gates</h3>
+        <p>Access to a public exchange endpoint is not permission for commercial collection, derived-data use, retention or customer display. The product must fail closed when rights, coverage or data quality are unclear. A complete signal ledger retains missed, unfilled, expired and losing outcomes, not just selected winners.</p>
+        <p><strong>Trade-off:</strong> slower data coverage and delayed public signal claims in exchange for credibility and auditable results.</p>
+        <h3>Give registrants equal access while validating; defer paid plans</h3>
+        <p>The current policy is equal access to available Free features. Paid tiers, recurring subscriptions, trials, payments and Pro-only access are paused until user value, data rights and service costs are clearer.</p>
+        <p><strong>Trade-off:</strong> immediate subscription revenue and tier segmentation are sacrificed for lower onboarding friction.</p>
+        <h3>13 December: add user-authored rules without becoming an execution bot</h3>
+        <p>The approved direction lets users describe a crypto rule in plain language, clarify ambiguity and confirm an immutable version. SPATIUM evaluates completed bars and alerts that user when their own rule fires. These private rule alerts are not SPATIUM buy/sell advice and are separate from the product's own signal record.</p>
+        <p><strong>Shared capability decision:</strong> FortaFlow supplies its deterministic engine, parser/validator and multi-timeframe logic as a versioned library package, not a live service dependency. SPATIUM implementation, numerical authority, backtest-before-alert rules and per-user limits still need decisions and implementation.</p>
+        <p><strong>Trade-off:</strong> personalisation adds rule-authoring UX, versioning, isolation, compute and notification controls; it does not add execution permissions.</p>
+      </div></details>
+      <details><summary>2. Features I deliberately excluded, dropped or deferred</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>All non-crypto markets and SPATIUM MAVI:</strong> explicitly removed. FX, metals, commodities, equities, indices, CFDs and prediction markets are not future SPATIUM scope.</li>
+        <li><strong>Live order execution and exchange-account access:</strong> no orders, user trading accounts, custody, withdrawals or real-position management.</li>
+        <li><strong>Five-minute user alert targets:</strong> excluded; 5m remains a source/aggregation interval.</li>
+        <li><strong>WhatsApp notifications:</strong> deferred until official Business Platform onboarding, opt-in, templates, availability and costs are justified.</li>
+        <li><strong>Paid tiers and recurring subscriptions:</strong> paused; equal-Free access is the validation model, not final pricing.</li>
+        <li><strong>Generic on-chain analytics warehouse and broad charting terminal:</strong> not early scope; focus is exchange activity, liquidity and traceable alert evidence.</li>
+        <li><strong>S05 strategy:</strong> retired by product-owner direction on 12 December 2026. It is not a current candidate or production strategy.</li>
+        <li><strong>Other directional strategies:</strong> S01/S08 remain research candidates; VIE-SR01 support/resistance is unapproved research. None is validated, profitable or live.</li>
+        <li><strong>User-authored rule alerts:</strong> approved on 13 December but not yet implemented or released. Pine import, backtest-before-enable, numerical authority and per-user limits remain open.</li>
+      </ul></div></details>
+      <details><summary>3. The opportunity costs and risks I accepted</summary><div class="pd-detail-body"><ul class="pd-list">
+        <li><strong>Crypto-only over multi-asset breadth:</strong> smaller scope, clearer instrument semantics and no duplicated MAVI subsystem.</li>
+        <li><strong>Quality filters over maximum alert count:</strong> fewer alerts and possible missed early activity, in exchange for tradeability context.</li>
+        <li><strong>Telegram-first over multichannel reach:</strong> lower channel complexity but greater Telegram dependence.</li>
+        <li><strong>Free validation over immediate monetisation:</strong> delayed revenue for less user friction before performance and cost evidence.</li>
+        <li><strong>Rights and quantitative gates over instant activation:</strong> slower data coverage without pretending unqualified data is validated.</li>
+      </ul></div></details>
+      <details><summary>4. Current implementation evidence and limitations</summary><div class="pd-detail-body">
+        <p>The Telegram bot/Mini App runtime has been deployed on Render Free, with a production database and webhook documented in the SPATIUM implementation record. The deployed application surface is not the same as a validated market-signal service.</p>
+        <p>Scanner, baseline, liquidity and alert-delivery work has been implemented across merged repository stages. Source-provider permission, current feed coverage, data quality and strategy acceptance gates remain separate; a deployment does not prove profitability or validate a public performance record.</p>
+        <p>S05 is retired; S01/S08 are research candidates; VIE-SR01 is unapproved research. No current SPATIUM strategy is being presented as historically validated, profitable or production-approved. The 13 December user-rule feature is an accepted product decision, not a completed implementation.</p>
+        <p><strong>What this does not claim:</strong> guaranteed alerts, validated strategy edge, permission for every exchange data use, profitable performance, live execution or a finished rule builder.</p>
+      </div></details>
+    </div>
+  </div></section>
+
+  <section class="shell sect"><div class="pd-product pd-shared">
+    <header class="pd-product-head"><div class="pd-eyebrow"><span class="mono">04 · PORTFOLIO ARCHITECTURE</span><span class="pd-status">Reuse with explicit boundaries</span></div>
+      <h2 class="h2">What is shared — and what must stay separate.</h2>
+      <p class="pd-deck">Shared engineering is useful where the underlying problem is genuinely the same, not where a common codebase forces different products into the same workflow.</p></header>
+    <div class="pd-shared-grid">
+      <article><h3 class="h3">FortaFlow → SPATIUM</h3><p>The deterministic Quant Engine, strategy parser/validator and multi-timeframe evaluator are intended to ship as a versioned library for SPATIUM user-authored rules. It is not a live runtime dependency; SPATIUM remains independently deployable. FortaFlow owns packaging/release; SPATIUM owns its user workflow.</p></article>
+      <article><h3 class="h3">SYNODOS stays domain-specific</h3><p>Prediction-market contract matching, probability/value analysis, price-scalp economics, event resolution and paper-trading risk/reporting remain separate. Crypto data can be evidence for event forecasts; it does not make SYNODOS a direct Spot/perpetual trading product.</p></article>
+      <article><h3 class="h3">Common principles, not forced common products</h3><p>All three benefit from deterministic calculations, provenance, data-rights gates, versioned rules and test evidence. Their customer journeys, market semantics, entitlements, risk rules and performance records are not interchangeable.</p></article>
+    </div>
+  </div></section>
+
+  <section class="shell sect"><div class="pd-closing">
+    <span class="mono">HOW I PRIORITISE</span><h2 class="h2">Prove the core loop before widening the promise.</h2>
+    <p class="body">FortaFlow must prove reproducible strategy research. SYNODOS must prove contract decisions, risk controls and paper outcomes reconcile. SPATIUM must prove activity is correctly measured, tradeability is assessed and alerts are trustworthy. Only then should the products take on broader markets, more automation or monetisation.</p>
+    <a class="btn btn-p" href="#/projects">Back to projects ${ICON.ar()}</a>
+  </div></section>`;
+};
 const Thinking = () => `
-  ${PageHead({n:'05',label:'thinking',kicker:'process',
+  ${PageHead({n:'06',label:'thinking',kicker:'process',
     h:'How I think about products.',
     lede:'Seven stages. Not a rigid process — a set of questions I make sure get answered before, during, and after we build.'})}
 
@@ -2359,7 +2468,7 @@ const Thinking = () => `
 
 /* --- Skills -------------------------------------------------------------- */
 const Skills = () => `
-  ${PageHead({n:'06',label:'skills',kicker:'capability',
+  ${PageHead({n:'07',label:'skills',kicker:'capability',
     h:'What I work with.',
     lede:'Six areas: technical work, product delivery, growth, operations, analytics, and community/customer experience. Grouped by what the work needs rather than by how well I know each tool.'})}
 
@@ -2414,7 +2523,7 @@ const Skills = () => `
 const Resume = () => `
   <section class="shell sect-hero">
     <div class="grid">
-      ${Rail('07','résumé')}
+      ${Rail('08','résumé')}
       <div class="col">
         <div class="cv-head">
           <div>
@@ -2520,9 +2629,25 @@ const Resume = () => `
                 <h2 class="h3">FortaFlow — ${PROJECTS.fortaflow.category}</h2>
                 <p class="body" style="font-size:var(--fs-sm);margin-top:6px">${PROJECTS.fortaflow.summary}</p>
                 <ul>
-                  <li class="cv-li">Product discovery, requirements, UX, architecture, and MVP planning for intermediate retail crypto and forex traders.</li>
+                  <li class="cv-li">Product discovery, requirements, UX, architecture and MVP planning for active crypto and forex traders.</li>
                   <li class="cv-li">Scoped strategy authoring, immutable versions, reproducible backtesting, performance/risk review, bounded stress scenarios, and manual/CSV journaling.</li>
-                  <li class="cv-li">Build currently paused; not a shipped production system. The MVP has no live-order write path.</li>
+                  <li class="cv-li">Staged development; not a complete production release. The MVP has no live-order write path.</li>
+                </ul>
+              </div>
+              <div class="cv-item">
+                <h2 class="h3">SYNODOS — prediction-market intelligence</h2>
+                <p class="body" style="font-size:var(--fs-sm);margin-top:6px">A prediction-market research and paper-trading product with separate probability/value and price-scalp workflows, fee-aware evaluation, central risk controls and immutable pre-trade decision reports.</p>
+                <ul>
+                  <li class="cv-li">Kept the MVP paper-only and used deterministic synthetic markets to make the decision and reporting workflow reproducible.</li>
+                  <li class="cv-li">Deferred live venue connectivity, real-money execution and hosted staging while validating contract semantics, market-data access and the $0 operating constraint.</li>
+                </ul>
+              </div>
+              <div class="cv-item">
+                <h2 class="h3">SPATIUM — crypto market intelligence</h2>
+                <p class="body" style="font-size:var(--fs-sm);margin-top:6px">A crypto-only Spot and linear-perpetual monitoring product that separates volume anomalies from liquidity/tradeability checks and delivers grouped alerts through a Telegram bot and Mini App.</p>
+                <ul>
+                  <li class="cv-li">Deployed the Telegram/Mini App runtime on Render Free; market-data rights, feed coverage and strategy-specific validation remain separate release gates.</li>
+                  <li class="cv-li">Retired S05 and avoided presenting research candidates or user-authored alert rules as validated trading signals.</li>
                 </ul>
               </div>
               <div class="cv-item">
@@ -2603,7 +2728,7 @@ const Resume = () => `
 
 /* --- Contact ------------------------------------------------------------- */
 const Contact = () => `
-  ${PageHead({n:'08',label:'contact',kicker:'open to opportunities',
+  ${PageHead({n:'09',label:'contact',kicker:'open to opportunities',
     h:"Tell me what you're building.",
     lede:"Email is best for anything with detail attached — a role, a brief, a problem you are trying to frame. WhatsApp if it is quick or time-sensitive. Both reach me directly."})}
 
@@ -2666,7 +2791,7 @@ const Contact = () => `
 /* ======================  4. ROUTER  ===================================== */
 
 const ROUTES = { '/':Home, '/about':About, '/experience':Experience, '/projects':Projects,
-                 '/thinking':Thinking, '/skills':Skills, '/resume':Resume, '/contact':Contact };
+                 '/product-decisions':ProductDecisions, '/thinking':Thinking, '/skills':Skills, '/resume':Resume, '/contact':Contact };
 
 const app = document.getElementById('app');
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

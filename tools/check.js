@@ -58,7 +58,7 @@ global.navigator = { userAgent: 'node' };
 const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const js = blocks.reduce((a, b) => (b.length > a.length ? b : a), '');
 
-const PAGES = ['Home', 'About', 'Experience', 'Projects', 'Thinking', 'Skills', 'Resume', 'Contact'];
+const PAGES = ['Home', 'About', 'Experience', 'Projects', 'ProductDecisions', 'Thinking', 'Skills', 'Resume', 'Contact'];
 let mod;
 try {
   mod = new Function(js + `\nreturn { ${PAGES.join(',')}, NAV, PROFILE, SOCIALS, CERTS, EXPERIENCE, CLIENTS, EDUCATION, routes: typeof ROUTES!=='undefined'?ROUTES:null };`)();
@@ -135,6 +135,37 @@ for (const [name, out] of Object.entries(rendered)) {
   }
 }
 
+
+/* --- product case-study truth and discoverability ------------------------- */
+for (const pageName of ['Home', 'Projects']) {
+  const out = rendered[pageName] || '';
+  for (const product of ['FortaFlow', 'SYNODOS', 'SPATIUM']) {
+    if (!out.includes(product)) fail(pageName + ': missing ' + product + ' product entry');
+  }
+  if (!out.includes('product-decisions')) fail(pageName + ': missing product decision route');
+}
+if (!mod.routes || !mod.routes['/product-decisions'])
+  fail('Product decisions page must be registered at /product-decisions');
+const decisionPage = rendered.ProductDecisions || '';
+for (const required of [
+  'FortaFlow', 'SYNODOS', 'SPATIUM',
+  'Features I deliberately excluded, dropped or deferred',
+  'Current implementation evidence and limitations',
+  'no live order writes', 'synthetic', 'S05 strategy',
+  'user-authored rules', 'MAVI'
+]) {
+  if (!decisionPage.toLowerCase().includes(required.toLowerCase()))
+    fail('Product decisions: missing expected disclosure "' + required + '"');
+}
+if (!decisionPage.includes('not yet implemented') ||
+    !decisionPage.includes('not a completed implementation'))
+  fail('Product decisions: approved SPATIUM rule direction must remain distinct from implementation');
+if (!decisionPage.includes('What this does not claim') ||
+    !decisionPage.includes('a production-ready platform'))
+  fail('Product decisions: production-readiness limitations must be explicit');
+if (!mod.NAV.some(n => n.path === '/product-decisions'))
+  fail('Product decisions route must be discoverable in primary navigation');
+
 /* --- résumé links must all agree with the resumeReady flag ---------------- */
 const pdf = mod.PROFILE.resumeFile;
 const pdfExists = fs.existsSync(path.join(__dirname, '..', pdf));
@@ -191,6 +222,46 @@ if (!bindSource.includes("document.body.style.overflow = open ? 'hidden' : '';")
 if (!rendered.Resume || !rendered.Resume.includes('community-resume.html'))
   fail('Résumé page must link to the Community Management web résumé');
 
+
+
+
+/* --- navigation must collapse before the nine-link header overflows -------- */
+const navBreakpointStart = html.indexOf('@media (max-width:1120px)');
+const navBreakpointEnd = html.indexOf('@media (max-width:980px)', navBreakpointStart);
+const navBreakpoint = navBreakpointStart >= 0 && navBreakpointEnd > navBreakpointStart
+  ? html.slice(navBreakpointStart, navBreakpointEnd) : '';
+if (!navBreakpoint.includes('.burger{display:grid}') ||
+    !navBreakpoint.includes('.nav,.nav-cta{display:none}'))
+  fail('Nine-link primary navigation must switch to the mobile sheet by 1120px');
+
+/* --- full-site metadata and stale-status audit ---------------------------- */
+if (!/twitter:title" content="Olamide Olanipekun \| Technical Product Manager &amp; Product Builder"/.test(html))
+  fail('Twitter title must match the current portfolio positioning');
+if (!/twitter:description" content="[^"]*FortaFlow, SYNODOS and SPATIUM/.test(html))
+  fail('Twitter description must mention the three current product case studies');
+if (/coding\/build work is paused|build is currently paused|build paused/i.test(html))
+  fail('Outdated FortaFlow paused-build wording remains on a page');
+if (!/Technical Product Manager and Product Builder/.test(html.slice(0,html.indexOf('</head>'))))
+  fail('Structured person metadata must match the current product-management positioning');
+
+/* --- cross-page product and experience status consistency ---------------- */
+if (/Coding\/build work is currently paused|Build currently paused/.test(html))
+  fail('FortaFlow copy still says development is paused');
+if (!rendered.Resume.includes('SYNODOS') || !rendered.Resume.includes('SPATIUM'))
+  fail('Résumé selected projects must include SYNODOS and SPATIUM');
+if (!rendered.Experience.includes('staged development') ||
+    !rendered.Experience.includes('not yet a production release'))
+  fail('FortaFlow Experience entry must reflect staged development without claiming a full release');
+/* --- portfolio docs stay aligned with the canonical site ------------------ */
+const readmeText = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+if (readmeText.includes('portfolio-site-kappa-ashy.vercel.app') || readmeText.includes('\\n\\nLive:'))
+  fail('README: remove stale portfolio alias and literal newline escape');
+if (!readmeText.includes('Product decision case studies') || !readmeText.includes('SYNODOS') || !readmeText.includes('SPATIUM'))
+  fail('README: document all three product case studies and their boundaries');
+const sitemapText = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
+if (!sitemapText.includes('<lastmod>2026-12-14</lastmod>'))
+  fail('sitemap.xml: lastmod must reflect the portfolio update');
+
 /* --- cross-file factual and résumé consistency --------------------------- */
 if (!html.includes("degree:'B.Sc.Ed — Mathematics and Education'") ||
     !html.includes("school:'University of Lagos'") ||
@@ -237,8 +308,8 @@ if (html.includes('id="printcv"')) fail('Résumé selector must not offer print-
 if (!/Both résumé versions are available as PDF downloads/.test(html))
   fail('Résumé selector must identify both résumé formats as PDF downloads');
 const homeBlock = html.slice(html.indexOf('const Home = () =>'), html.indexOf('const PageHead'));
-if (!homeBlock.includes('<a class="tlink" href="#/experience">All projects'))
-  fail('Homepage All projects link must route to Experience');
+if (!homeBlock.includes('<a class="tlink" href="#/projects">All projects and prototypes'))
+  fail('Homepage All projects link must route to the Projects page');
 if (!/4\+ years hands-on product\/project management within 7\+ years across product, operations, growth marketing, community management, customer support\/CX, and trading/i.test(html.slice(0, html.indexOf('</head>'))))
   fail('Social description must preserve the approved experience positioning');
 function communityHtmlSafe() {
@@ -290,8 +361,8 @@ if (!pmResume.includes('e.resumeWhen || e.when')) fail('PM résumé renderer mus
 if (/Community & Customer support specialist/.test(pmResume)) fail('PM résumé must exclude the community-only title');
 if (/50% reduction in operational bottlenecks/i.test(html)) fail('Stale 50% workflow bottleneck metric remains');
 if (!html.includes('30% reduction in workflow bottlenecks at YNX')) fail('Résumé preview must use the current 30% YNX metric');
-if (!/Build status: currently paused/.test(html) || !/intermediate retail crypto and forex traders/.test(html)) fail('FortaFlow audience or build status is stale');
-if (!/MVP scope: define and confirm crypto\/forex strategy rules/.test(homeBlock)) fail('Homepage FortaFlow teaser must not list later-phase features as MVP');
+if (!/Status: staged development/.test(html) || !/crypto and forex traders/.test(html)) fail('FortaFlow audience or build status is stale');
+if (!/Staged development · no live execution/.test(homeBlock) || !/read-only market-intelligence layer/.test(homeBlock)) fail('Homepage FortaFlow teaser must state its staged, read-only MVP boundary');
 if (!/Built and owned the YNX community from scratch/.test(html) || !/Sourced moderator talent to support community moderation, and sourced marketing talent and developers/.test(html)) fail('YNX community ownership and talent sourcing must remain visible in Experience');
 if (!html.includes("when:'Apr 2025 – May 2026'") || html.includes("when:'Jun 2025 – 2026'"))
   fail('YNX chronology must match the current LinkedIn Apr 2025–May 2026 range');
@@ -372,8 +443,8 @@ if (!canonicalOrigin) {
   const readmePath = path.join(root, 'README.md');
   if (fs.existsSync(readmePath)) {
     const readme = fs.readFileSync(readmePath, 'utf8');
-    if (!readme.includes('Live: <' + canonicalOrigin + '/#/>'))
-      fail('README live URL must use the main page canonical origin');
+    if (!readme.includes('Portfolio: <' + canonicalOrigin + '/#/>'))
+      fail('README portfolio URL must use the main page canonical origin');
     if (!readme.includes('<' + canonicalOrigin + '>'))
       fail('README production URL must use the main page canonical origin');
   }

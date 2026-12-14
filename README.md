@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Olamide Olanipekun** — product/project management, Web3 community growth, customer support/CX, marketing, operations, analytics and AI-assisted product building.
 
-Primary portfolio link: <https://portfolio-site-kappa-ashy.vercel.app> · Repo: <https://github.com/Flux-web3/Portfolio>.\n\nLive: <https://olamide-olanipekun.vercel.app/#/> · Canonical production origin: <https://olamide-olanipekun.vercel.app>.
+Portfolio: <https://olamide-olanipekun.vercel.app/#/> · Canonical origin: <https://olamide-olanipekun.vercel.app> · Repo: <https://github.com/Flux-web3/Portfolio>.
 Pushing `main` publishes it — see [Deploy](#deploy).
 
 ## What this is
@@ -21,12 +21,12 @@ moved, and stay editable years from now without archaeology.
 | --- | --- |
 | `1. DATA` | All content: profile, socials, navigation, metrics, experience, projects, process, skills |
 | `2. COMPONENTS` | Pure functions returning HTML — `Navbar`, `Footer`, `Rail`, `PageHead`, `Axis`, `SectionHeader`, `ProjectCard`, `ExperienceTimeline`, `ArchRows`, `ClientList`, `CertList`, `Metrics`, `SocialLinks`, `CTA` |
-| `3. PAGES` | The eight pages, composed from components |
+| `3. PAGES` | The nine routed pages, composed from components |
 | `4. ROUTER` | Hash router, per-page `<title>` |
 | `5. BEHAVIOUR` | Theme, mobile nav, scroll reveal, count-up, timeline drawers, hero animation |
 | `6. BOOT` | Theme restore, reduced-motion flag, first render |
 
-Content is separated from presentation. To change what the site says, edit the `DATA` block only.
+Profile and experience facts live in the DATA block. Page-specific narratives and product decision case studies live in the PAGES block.
 
 ## Résumé downloads
 
@@ -309,3 +309,10 @@ and Second Class Upper. It does not publish a graduation date or CGPA.
 ## Licence
 
 Content and design © 2026 Olamide Olanipekun. Code is free to learn from.
+
+
+## Product decision case studies
+
+The /product-decisions route is the recruiter-facing decision log for FortaFlow, SYNODOS and SPATIUM. It records each product's positioning, scope decisions, trade-offs, explicitly deferred or excluded features, current implementation evidence and limitations. It distinguishes approved product direction from merged code, deployment and validated performance.
+
+The products have separate boundaries: FortaFlow is strategy research and validation plus bounded crypto VIE and FX/metals MAVI; SYNODOS is prediction-market research and paper trading; SPATIUM is crypto-only market intelligence for Spot and linear perpetuals.
