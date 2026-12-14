@@ -2136,15 +2136,15 @@ const Experience = () => `
 /* --- Projects ------------------------------------------------------------ */
 const Projects = () => {
   const t = PROJECTS.tourist;
-  return \`
-  \${PageHead({n:'04',label:'projects',kicker:'selected work',
+  return `
+  ${PageHead({n:'04',label:'projects',kicker:'selected work',
     h:'Products, prototypes and systems I have worked on.',
     lede:'Three product builds, followed by a capstone and selected product, growth and operations work.'})}
 
   <section class="shell sect"><div class="grid">
-    \${Rail('01','product builds')}
+    ${Rail('01','product builds')}
     <div class="col">
-      \${SectionHeader({label:'Product portfolio',h:'Different problems. Deliberate boundaries.',sub:'The product decision page goes deeper into choices, opportunity costs, exclusions and implementation status.'})}
+      ${SectionHeader({label:'Product portfolio',h:'Different problems. Deliberate boundaries.',sub:'The product decision page goes deeper into choices, opportunity costs, exclusions and implementation status.'})}
       <div class="core-product-grid" style="margin-top:28px">
         <article class="core-product-card core-product-ff">
           <span class="mono">TRADING STRATEGY RESEARCH &amp; VALIDATION</span><h2 class="h3">FortaFlow</h2>
@@ -2164,35 +2164,35 @@ const Projects = () => {
       </div>
       <div class="pd-cta-strip">
         <div><strong>How I made the product calls</strong><p class="sm">Scope boundaries, trade-offs, deferred features, technical decisions and current evidence for all three products.</p></div>
-        <a class="btn btn-p" href="#/product-decisions">Read product decisions \${ICON.ar()}</a>
+        <a class="btn btn-p" href="#/product-decisions">Read product decisions ${ICON.ar()}</a>
       </div>
     </div>
   </div></section>
 
   <section class="shell sect"><div class="grid">
-    \${Rail('02','capstone')}
+    ${Rail('02','capstone')}
     <div class="col">
-      \${SectionHeader({label:'Capstone prototype',h:'Tourist — travel planning, budgeting and trip organisation.'})}
+      ${SectionHeader({label:'Capstone prototype',h:'Tourist — travel planning, budgeting and trip organisation.'})}
       <article class="pj-hero pj-hero-alt" style="margin-top:24px">
         <div class="pj-hero-top">
-          <h2 class="h2">\${t.name}</h2><p class="lede measure" style="margin-top:14px">\${t.summary}</p>
-          <div class="note" style="margin-top:18px">\${t.status}</div>
-          <ul class="chips" style="margin-top:18px">\${t.tags.map(tag=>'<li class="chip chip-m">'+tag+'</li>').join('')}</ul>
+          <h2 class="h2">${t.name}</h2><p class="lede measure" style="margin-top:14px">${t.summary}</p>
+          <div class="note" style="margin-top:18px">${t.status}</div>
+          <ul class="chips" style="margin-top:18px">${t.tags.map(tag=>'<li class="chip chip-m">'+tag+'</li>').join('')}</ul>
         </div>
         <div class="pj-grid">
-          <div class="pj-cell"><h3 class="h3">Problem</h3>\${t.problem.map(p=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)">'+p+'</p>').join('')}</div>
-          <div class="pj-cell"><h3 class="h3">Research and prototype decisions</h3>\${t.decisions.slice(0,3).map(d=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)"><strong>'+d.h+'</strong> — '+d.p+'</p>').join('')}</div>
+          <div class="pj-cell"><h3 class="h3">Problem</h3>${t.problem.map(p=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)">'+p+'</p>').join('')}</div>
+          <div class="pj-cell"><h3 class="h3">Research and prototype decisions</h3>${t.decisions.slice(0,3).map(d=>'<p class="body" style="margin-top:10px;font-size:var(--fs-sm)"><strong>'+d.h+'</strong> — '+d.p+'</p>').join('')}</div>
         </div>
       </article>
     </div>
   </div></section>
 
   <section class="shell sect"><div class="grid">
-    \${Rail('03','other work')}
-    <div class="col">\${SectionHeader({label:'Selected earlier work',h:'Product, growth and operations.'})}
-      <div class="pcards" style="margin-top:24px">\${PROJECTS.others.map(item=>ProjectCard({...item,cta:'Ask me about this',href:'/contact'})).join('')}</div>
+    ${Rail('03','other work')}
+    <div class="col">${SectionHeader({label:'Selected earlier work',h:'Product, growth and operations.'})}
+      <div class="pcards" style="margin-top:24px">${PROJECTS.others.map(item=>ProjectCard({...item,cta:'Ask me about this',href:'/contact'})).join('')}</div>
     </div>
-  </div></section>\`;
+  </div></section>`;
 };
 
 /* --- Product Decisions -------------------------------------------------- */
@@ -2200,7 +2200,7 @@ const ProductDecisions = () => {
   const head = PageHead({n:'05',label:'product decisions',kicker:'product strategy · 14 December 2026',
     h:'The trade-offs behind the products.',
     lede:'A decision record for FortaFlow, SYNODOS and SPATIUM: what each product is for, what I prioritised, what I deliberately left out, and what the current build evidence does — and does not — prove.'});
-  return head + \`
+  return head + `
   <section class="shell sect"><div class="pd-intro">
     <span class="mono">PRODUCT PORTFOLIO · DECISION LOG</span>
     <h2 class="h2">Three distinct product jobs — not three versions of the same trading app.</h2>
@@ -2409,8 +2409,8 @@ const ProductDecisions = () => {
   <section class="shell sect"><div class="pd-closing">
     <span class="mono">HOW I PRIORITISE</span><h2 class="h2">Prove the core loop before widening the promise.</h2>
     <p class="body">FortaFlow must prove reproducible strategy research. SYNODOS must prove contract decisions, risk controls and paper outcomes reconcile. SPATIUM must prove activity is correctly measured, tradeability is assessed and alerts are trustworthy. Only then should the products take on broader markets, more automation or monetisation.</p>
-    <a class="btn btn-p" href="#/projects">Back to projects \${ICON.ar()}</a>
-  </div></section>\`;
+    <a class="btn btn-p" href="#/projects">Back to projects ${ICON.ar()}</a>
+  </div></section>`;
 };
 const Thinking = () => `
   ${PageHead({n:'06',label:'thinking',kicker:'process',
