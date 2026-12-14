@@ -226,7 +226,12 @@ if (!rendered.Resume || !rendered.Resume.includes('community-resume.html'))
 
 
 /* --- navigation must collapse before the nine-link header overflows -------- */
-if (!/@media \(max-width:1120px\)\s*\{[^}]*\.burger\{display:grid\}[^}]*\.nav,\.nav-cta\{display:none\}/s.test(html))
+const navBreakpointStart = html.indexOf('@media (max-width:1120px)');
+const navBreakpointEnd = html.indexOf('@media (max-width:980px)', navBreakpointStart);
+const navBreakpoint = navBreakpointStart >= 0 && navBreakpointEnd > navBreakpointStart
+  ? html.slice(navBreakpointStart, navBreakpointEnd) : '';
+if (!navBreakpoint.includes('.burger{display:grid}') ||
+    !navBreakpoint.includes('.nav,.nav-cta{display:none}'))
   fail('Nine-link primary navigation must switch to the mobile sheet by 1120px');
 
 /* --- full-site metadata and stale-status audit ---------------------------- */
