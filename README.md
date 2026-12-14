@@ -1,6 +1,6 @@
 # Olamide Olanipekun — Portfolio
 
-Personal portfolio site for **Olamide Olanipekun** — product/project management, Web3 community growth, customer support/CX, marketing, operations, analytics and AI-assisted product building.
+Personal portfolio site for **Olamide Olanipekun** — Technical Product Manager and product builder, with experience across product strategy and delivery, APIs and integrations, product architecture, analytics, growth, operations, community and customer experience.
 
 Portfolio: <https://olamide-olanipekun.vercel.app/#/> · Canonical origin: <https://olamide-olanipekun.vercel.app> · Repo: <https://github.com/Flux-web3/Portfolio>.
 Pushing `main` publishes it — see [Deploy](#deploy).

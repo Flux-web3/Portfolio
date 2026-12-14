@@ -319,8 +319,24 @@ if (!/Both résumé versions are available as PDF downloads/.test(html))
 const homeBlock = html.slice(html.indexOf('const Home = () =>'), html.indexOf('const PageHead'));
 if (!homeBlock.includes('<a class="tlink" href="#/projects">All projects and prototypes'))
   fail('Homepage All projects link must route to the Projects page');
-if (!/4\+ years hands-on product\/project management within 7\+ years across product, operations, growth marketing, community management, customer support\/CX, and trading/i.test(html.slice(0, html.indexOf('</head>'))))
-  fail('Social description must preserve the approved experience positioning');
+if (!/og:description" content="Technical Product Manager and product builder translating user and business needs into technical requirements, system decisions and delivery/i.test(html.slice(0, html.indexOf('</head>'))))
+  fail('Open Graph description must reflect the current Technical Product Manager positioning');
+const homePositioningBlock = html.slice(html.indexOf('const Home = () =>'), html.indexOf('const PageHead'));
+if (!/Technical Product Manager/.test(homePositioningBlock) || !/&amp; Product Builder/.test(homePositioningBlock) ||
+    !/APIs, integrations, system architecture and technical trade-offs/.test(homePositioningBlock))
+  fail('Homepage must identify Technical Product Management, product building, and technical execution');
+const capabilityBlock = html.slice(html.indexOf('const WHAT_I_DO = ['), html.indexOf('const METRICS = ['));
+if (!/h:'Technical Product Management'/.test(capabilityBlock) || capabilityBlock.indexOf("h:'Technical Product Management'") > capabilityBlock.indexOf("h:'Product Strategy & Delivery'"))
+  fail('Technical Product Management must lead the homepage capability hierarchy');
+const aboutBlock = html.slice(html.indexOf('const About = () =>'), html.indexOf('const Experience = () =>'));
+for (const evidence of ['Technical product ownership','On FortaFlow','On SYNODOS','On SPATIUM','acceptance criteria'])
+  if (!aboutBlock.includes(evidence)) fail('About page is missing technical product evidence: ' + evidence);
+const skillsBlock = html.slice(html.indexOf('const SKILLS = ['), html.indexOf('const GROWING = ['));
+if (!/g:'Technical Product Management'/.test(skillsBlock) || skillsBlock.indexOf("g:'Technical Product Management'") > skillsBlock.indexOf("g:'Product Strategy & Delivery'"))
+  fail('Skills must lead with Technical Product Management, not a generic technical/tool group');
+const projectsBlock = html.slice(html.indexOf('const Projects = () =>'), html.indexOf('const ProductDecisions = () =>'));
+for (const evidence of ['My role — FortaFlow','My role — SYNODOS','My role — SPATIUM','data-rights approval','local and synthetic'])
+  if (!projectsBlock.includes(evidence)) fail('Projects page is missing product ownership or status evidence: ' + evidence);
 function communityHtmlSafe() {
   const page = fs.readFileSync(communityPage, 'utf8');
   const source = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
