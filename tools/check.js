@@ -174,19 +174,28 @@ for (const [name, out] of Object.entries(rendered)) {
   if (out.includes(pdf) && !mod.PROFILE.resumeReady) fail(`${name}: links to ${pdf} while resumeReady is false`);
 }
 
-/* --- community résumé fallback must exist and be selectable --------------- */
+/* --- Community résumé browser view must embed the single PDF source -------- */
 const communityPage = path.join(__dirname, '..', 'community-resume.html');
 if (!fs.existsSync(communityPage)) fail('community-resume.html is missing');
 else {
   const communityHtml = fs.readFileSync(communityPage, 'utf8');
   if (!/<title>[^<]*Community Management Résumé/i.test(communityHtml))
     fail('community-resume.html is missing its descriptive title');
-  if (!/window\.print\(\)/.test(communityHtml))
+  if (!/window\\.print\\(\\)/.test(communityHtml))
     fail('community-resume.html must provide a Print / Save as PDF action');
   if (!/name="viewport"/.test(communityHtml))
     fail('community-resume.html must be responsive on mobile');
   if (!communityHtml.includes('href="/#/resume"') || communityHtml.includes('href="index.html#/resume"'))
     fail('community-resume.html must link back to the canonical résumé selector route');
+  if (!communityHtml.includes('type="application/pdf"') ||
+      !communityHtml.includes('Olamide_Olanipekun_Community_Management_Resume.pdf#view=FitH'))
+    fail('Community résumé browser view must embed the current two-page PDF');
+  if (!communityHtml.includes('Deserialise.xyz') ||
+      !communityHtml.includes('$30M+') ||
+      !communityHtml.includes('Second Class Upper'))
+    fail('Community résumé browser view must provide accurate, accessible highlights');
+  if (communityHtml.includes('flux.fx05@gmail.com') || communityHtml.includes('Lagos, Nigeria'))
+    fail('Community résumé browser view must not expose personal email or home location');
 }
 const bindStart = html.indexOf('function bind(path){');
 const bootStart = html.indexOf('/* ======================  6. BOOT');
@@ -269,7 +278,7 @@ if (!html.includes("degree:'B.Sc.Ed — Mathematics and Education'") ||
   fail('Education must retain the B.Sc.Ed. qualification, University of Lagos, and Second Class Upper');
 const pmEducationSource = fs.readFileSync(path.join(__dirname, 'build-pm-resume.py'), 'utf8');
 const cmEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
-const communityEducationSource = fs.readFileSync(communityPage, 'utf8');
+const communityEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
 const publicEducationSources = [html, pmEducationSource, cmEducationSource, communityEducationSource].join('\n');
 if (/CGPA|Completed\s+20\d{2}|3\.8\/5/i.test(publicEducationSources))
   fail('Public education content must not include a CGPA or graduation date');
@@ -314,27 +323,29 @@ if (!/4\+ years hands-on product\/project management within 7\+ years across pro
   fail('Social description must preserve the approved experience positioning');
 function communityHtmlSafe() {
   const page = fs.readFileSync(communityPage, 'utf8');
-  return /Product Manager | Growth Lead · YNX<\/h3><span class="date">Apr 2025 – May 2026<\/span>/.test(page)
-    && /Built and owned the YNX community from scratch/.test(page)
-    && /Sourced moderators to support community moderation, and sourced marketing talent and developers/.test(page)
-    && /Product Manager &amp; Growth Operations Lead · Limitless Prop Firm<\/h3><span class="date">Sep 2022 – Dec 2023<\/span>/.test(page)
-    && /Community &amp; Customer support specialist · Limitless Prop Firm<\/h3><span class="date">May 2022 – Dec 2023<\/span>/.test(page)
-    && /six-person Discord and Telegram team/.test(page)
-    && /Community Manager · Gotabit<\/h3><span class="date">Feb 2021 – Oct 2022<\/span>/.test(page)
-    && /Community Management &amp; Growth Contributor · Betboom<\/h3><span class="date">Jan 2020 – Sep 2021<\/span>/.test(page)
-    && /5–7 minutes/.test(page)
-    && /two-person website support team/.test(page)
-    && page.includes('At Deserialize, I worked across product and ecosystem operations for a Web3 swap aggregator')
-    && !page.includes('building and leading the project’s communities')
-    && !page.includes('community presence across Discord, Telegram')
-    && !page.includes('<span>Lagos, Nigeria · Remote / Hybrid</span>')
-    && (() => {
-      const siteOrigin = html.match(/<link rel="canonical" href="(https:\/\/[^/]+)\/">/)?.[1];
-      const communityOrigin = page.match(/<link rel="canonical" href="(https:\/\/[^/]+)\/community-resume">/)?.[1];
-      return Boolean(siteOrigin && communityOrigin === siteOrigin &&
-        page.includes('href="' + siteOrigin + '/#/"') &&
-        page.includes('window.print()'));
-    })();
+  const source = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
+  const siteOrigin = html.match(/<link rel="canonical" href="(https:\/\/[^/]+)\/">/)?.[1];
+  const communityOrigin = page.match(/<link rel="canonical" href="(https:\/\/[^/]+)\/community-resume">/)?.[1];
+  return Boolean(siteOrigin && communityOrigin === siteOrigin &&
+    page.includes('type="application/pdf"') &&
+    page.includes('Olamide_Olanipekun_Community_Management_Resume.pdf#view=FitH') &&
+    page.includes('href="' + siteOrigin + '/#/ "') === false &&
+    page.includes('href="' + siteOrigin + '/#/resume"') &&
+    page.includes('href="' + siteOrigin + '/#/"') &&
+    /window\.print\(\)/.test(page) &&
+    /Product Manager & Growth Operations Lead/.test(source) &&
+    /Sep 2022 - Dec 2023/.test(source) &&
+    /Community & Customer Support Specialist/.test(source) &&
+    /May 2022 - Dec 2023/.test(source) &&
+    /six-person Discord and Telegram team/.test(source) &&
+    /two-person website support team/.test(source) &&
+    /5-15-minute response times/.test(source) &&
+    /Deserialise\.xyz/.test(source) &&
+    /\$30M\+/.test(source) &&
+    /Eclipse chain launch/.test(source) &&
+    /Second Class Upper/.test(source) &&
+    !page.includes('flux.fx05@gmail.com') &&
+    !page.includes('Lagos, Nigeria'));
 }
 
 /* --- dates, role uniqueness, impact attribution, and print safety ----------- */
@@ -371,10 +382,10 @@ if (!html.includes("l:'Deserialize swap volume in its first six months'"))
 if (!html.includes("Deserialize, a Web3 swap aggregator, processed over $30M in transaction volume in its first six months (team outcome)."))
   fail('Résumé impact bullet must identify Deserialize as the swap aggregator and preserve team attribution');
 const communityPrintCss = communityPage && fs.existsSync(communityPage) ? fs.readFileSync(communityPage, 'utf8') : '';
-if (/\.sheet\{[^}]*overflow:hidden/.test(communityPrintCss))
-  fail('Community résumé print sheets must not silently clip content');
-if (!/\.section,\.job,\.skill\{break-inside:avoid;page-break-inside:avoid\}/.test(communityPrintCss))
-  fail('Community résumé print stylesheet must keep sections and jobs together where possible');
+if (!/\.viewer\{[^}]*height:/.test(communityPrintCss) || !/\.viewer object\{[^}]*width:100%[^}]*height:100%/.test(communityPrintCss))
+  fail('Community résumé browser view must size the embedded PDF for screen viewing');
+if (!/@media print/.test(communityPrintCss) || !/window\.print\(\)/.test(communityPrintCss))
+  fail('Community résumé browser view must retain a print path');
 
 /* --- cross-cutting portfolio content and responsive safeguards ----------- */
 const processBlock = html.slice(html.indexOf('const PROCESS = ['), html.indexOf('const SKILLS = ['));
