@@ -106,7 +106,6 @@ def og():
     ax, ay, aw, rise = x + 22, 470, W - x - 140, 56
     n = 5
     pts = [(ax + (aw / (n - 1)) * i, ay - (rise / (n - 1)) * i) for i in range(n)]
-    d.line([(ax - 22, ay + 30), (ax + aw + 22, ay + 30)], fill=LINE_SOFT, width=1)
 
     edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(edge).line(pts, fill=ACCENT + (135,), width=2, joint="curve")
@@ -127,7 +126,6 @@ def og():
 
     nm, fn = "Olamide Olanipekun", f_sans(22)
     d.text((x, H - 92), nm, font=fn, fill=TEXT)
-    d.text((x + tw(d, nm, fn) + 18, H - 89), "Flux", font=f_mono(15), fill=FAINT)
     return im
 
 
