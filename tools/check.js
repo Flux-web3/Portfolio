@@ -231,6 +231,12 @@ if (!bindSource.includes("document.body.style.overflow = open ? 'hidden' : '';")
   fail('Mobile navigation must continue to lock background scrolling while open');
 if (!rendered.Resume || !rendered.Resume.includes('community-resume.html'))
   fail('Résumé page must link to the Community Management web résumé');
+if (rendered.Resume.includes(mod.SOCIALS.email.value) ||
+    rendered.Resume.includes(mod.PROFILE.location) ||
+    rendered.Resume.includes('Lagos, Nigeria'))
+  fail('Online résumé preview must omit personal email and home location; keep contact details on the Contact page');
+if (!rendered.Resume.includes(mod.PROFILE.availability))
+  fail('Online résumé preview must retain remote/hybrid availability without publishing home location');
 
 
 
