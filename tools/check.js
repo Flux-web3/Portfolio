@@ -192,7 +192,8 @@ else {
     fail('Community résumé browser view must embed the current two-page PDF');
   if (!communityHtml.includes('Deserialise.xyz') ||
       !communityHtml.includes('$30M+') ||
-      !communityHtml.includes('Second Class Upper'))
+      !communityHtml.includes('Second Class Upper') ||
+      communityHtml.includes('University of Lagos'))
     fail('Community résumé browser view must provide accurate, accessible highlights');
   if (communityHtml.includes('flux.fx05@gmail.com') || communityHtml.includes('Lagos, Nigeria'))
     fail('Community résumé browser view must not expose personal email or home location');
@@ -267,19 +268,26 @@ if (readmeText.includes('portfolio-site-kappa-ashy.vercel.app') || readmeText.in
   fail('README: remove stale portfolio alias and literal newline escape');
 if (!readmeText.includes('Product decision case studies') || !readmeText.includes('SYNODOS') || !readmeText.includes('SPATIUM'))
   fail('README: document all three product case studies and their boundaries');
+if (!readmeText.includes('all nine routes') || !readmeText.includes('routes to the Projects page') ||
+    readmeText.includes('all eight pages') || readmeText.includes('routes to Experience by design') ||
+    readmeText.includes('immutable asset') || readmeText.includes('build-paused'))
+  fail('README: page count, Projects route, caching policy and FortaFlow status must match the implementation');
 const sitemapText = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
-if (!sitemapText.includes('<lastmod>2026-12-14</lastmod>'))
-  fail('sitemap.xml: lastmod must reflect the portfolio update');
+if (!sitemapText.includes('<lastmod>2026-12-15</lastmod>'))
+  fail('sitemap.xml: lastmod must reflect the 15 December 2026 portfolio update');
 
 /* --- cross-file factual and résumé consistency --------------------------- */
 if (!html.includes("degree:'B.Sc.Ed — Mathematics and Education'") ||
-    !html.includes("school:'University of Lagos'") ||
-    !html.includes("classification:'Second Class Upper'"))
-  fail('Education must retain the B.Sc.Ed. qualification, University of Lagos, and Second Class Upper');
+    !html.includes("classification:'Second Class Upper'") ||
+    html.includes("school:'University of Lagos'"))
+  fail('Education must retain the B.Sc.Ed. qualification and Second Class Upper without publishing an institution');
 const pmEducationSource = fs.readFileSync(path.join(__dirname, 'build-pm-resume.py'), 'utf8');
 const cmEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
 const communityEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
-const publicEducationSources = [html, pmEducationSource, cmEducationSource, communityEducationSource].join('\n');
+const communityResumeHtmlSource = fs.readFileSync(communityPage, 'utf8');
+const publicEducationSources = [html, pmEducationSource, cmEducationSource, communityEducationSource, communityResumeHtmlSource].join('\n');
+if (/University of Lagos/i.test(publicEducationSources))
+  fail('The institution name must not appear in public site or résumé source files');
 if (/CGPA|Completed\s+20\d{2}|3\.8\/5/i.test(publicEducationSources))
   fail('Public education content must not include a CGPA or graduation date');
 if (!communityEducationSource.includes('Second Class Upper') ||
