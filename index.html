@@ -60,11 +60,6 @@
   ],
   "knowsAbout": ["Product Management","Project Management","Product Strategy","Product Operations","Growth Marketing","Community Management","Customer Support","Customer Experience","Discord","Telegram","Zendesk","Product Analytics","SQL","Automation","Fintech","Trading","Web3"],
   "hasOccupation": { "@type": "Occupation", "name": "Technical Product Manager and Product Builder" },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "University of Lagos",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
-  },
   "hasCredential": [
     { "@type": "EducationalOccupationalCredential", "name": "Introduction to SQL", "credentialCategory": "Certificate", "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/d2b403c9775c6f044933a0f0c04b995599f52745", "recognizedBy": { "@type": "Organization", "name": "DataCamp" } },
     { "@type": "EducationalOccupationalCredential", "name": "Intermediate SQL", "credentialCategory": "Certificate", "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/639e3d23f56331e4778550bfe3a969aad4971fcc", "recognizedBy": { "@type": "Organization", "name": "DataCamp" } },
@@ -1015,8 +1010,6 @@ const COMMUNITY_HIGHLIGHTS = [
    graduation year unless the owner explicitly requests it. */
 const EDUCATION = {
   degree:'B.Sc.Ed — Mathematics and Education',
-  school:'University of Lagos',
-  where:'Lagos, Nigeria',
   classification:'Second Class Upper'
 };
 
@@ -1114,7 +1107,7 @@ const EXPERIENCE = [
     also:'Community & Customer support specialist · May 2022 – Dec 2023',
     resumeWhen:'May 2022 – Dec 2023',
     engagement:'Contract', mode:null,
-    summary:'Worked across product management, growth strategy, community infrastructure, and operational execution for a prop trading business, focusing on user engagement, activation, retention, and the overall customer experience.',
+    summary:'The broader employer engagement ran May 2022 – Dec 2023; the Product Manager & Growth Operations Lead title began in September 2022, alongside a concurrent community and customer-support appointment.',
     detail:[
       'Managed growth-focused product initiatives, identifying opportunities to improve user journeys, engagement, and operational efficiency.',
       'Translated user feedback, community insights, and operational challenges into product improvement opportunities.',
@@ -2115,7 +2108,6 @@ const Experience = () => `
         <div class="panel" style="margin-top:30px">
           <p class="mono">Education</p>
           <p class="h3" style="margin-top:12px;color:var(--text)">${EDUCATION.degree}</p>
-          <p class="sm" style="margin-top:8px">${EDUCATION.school} — ${EDUCATION.where}</p>
           <p class="sm">${EDUCATION.classification}</p>
           <p class="sm mt-s" style="max-width:56ch">A maths background is the quieter reason the analytics side of this work comes easily.</p>
         </div>
@@ -2708,7 +2700,6 @@ const Resume = () => `
             <div class="cv-when">Education</div>
             <div>
               <p class="h3" style="color:var(--text)">${EDUCATION.degree}</p>
-              <p class="sm" style="margin-top:6px">${EDUCATION.school} — ${EDUCATION.where}</p>
               <p class="sm">${EDUCATION.classification}</p>
             </div>
           </div>
