@@ -104,7 +104,7 @@ Opening `index.html` directly also works.
 node tools/check.js
 ```
 
-Renders all eight pages in Node against a small DOM shim and asserts: no page throws, exactly one
+Renders all nine routes in Node against a small DOM shim and asserts: no page throws, exactly one
 `<h1>` each, no heading-level skips, no `undefined`/`null`/unresolved `${}` leaking into markup,
 every internal `#/` link resolves to a real route, every external link is https with
 `rel="noopener"`, résumé links agree with the `PROFILE.resumeReady` flag, every referenced local
@@ -164,7 +164,7 @@ Two things it handles for you:
 The first push will ask GitHub who you are. If that fails, the script prints the three ways to fix
 it — `gh auth login`, a personal access token pasted as the password, or an SSH remote.
 
-Configuration lives in `vercel.json` — static, `cleanUrls`, security headers, immutable asset
+Configuration lives in `vercel.json` — static, `cleanUrls`, security headers, bounded asset
 caching, and `must-revalidate` on the HTML so edits appear immediately.
 
 ### Three couplings that will bite you
@@ -259,10 +259,12 @@ Nothing in this site is invented. Specifics worth knowing before you edit:
   independently researched, scoped, documented, and built. It uses seeded itinerary templates,
   not a live AI model; survey figures and implementation claims are limited to verified project
   evidence. The live prototype and source repository remain linked from the case study.
-- **FortaFlow's coding/build work is currently paused**, and it is not a shipped or production-ready
-  system. The public MVP scope is intermediate retail crypto/forex strategy definition, immutable
-  versions, reproducible historical backtesting, performance/risk reporting, bounded stress scenarios,
-  and manual/CSV journaling. Later and Conditional capabilities are not MVP commitments.
+- **FortaFlow remains in staged development**, not a shipped or production-ready system. Quantitative
+  reliability and reproducible-backtesting work has merged; the Strategy Builder, bounded MAVI provider
+  qualification and managed MetaTrader gateway remain staged. The public MVP scope is intermediate
+  retail crypto/forex strategy definition, immutable versions, reproducible historical backtesting,
+  performance/risk reporting, bounded stress scenarios, and manual/CSV journaling. Later and
+  Conditional capabilities are not MVP commitments.
 - **The Product Manager PDF is two pages and follows the owner's explicit presentation rule for
   Limitless**: one Product Manager & Growth Operations Lead entry with the full May 2022-Dec 2023
   employer span, and no separate community-only role. The standalone Community Management PDF lists
@@ -271,12 +273,12 @@ Nothing in this site is invented. Specifics worth knowing before you edit:
 
 The site labels team outcomes as contributions rather than sole attribution. The Community Management
 résumé does not claim community ownership at Deserialize; it describes the verified product and ecosystem
-operations work only. FortaFlow is labelled as build-paused, not production-ready. The chronology distinguishes concurrent positions at one
+operations work only. FortaFlow is labelled as staged development, not production-ready. The chronology distinguishes concurrent positions at one
 employer and overlapping engagements; calendar time is counted once in experience totals. The
-homepage's **All projects** link routes to Experience by design, while individual project cards route
+homepage's **All projects** link routes to the Projects page, while individual project cards route
 to their project detail page.
 
-The workflow has a read-only validation job that renders all eight SPA pages, checks route/link and asset
+The workflow has a read-only validation job that renders all nine SPA routes, checks route/link and asset
 integrity, validates site configuration, and generates both résumé PDFs for page, typography, and factual
 checks. A separate trusted-main publishing job uses write permission only on pushes to `main`; it commits
 updated PDF binaries only when their generated content changes, then validates committed and generated
@@ -290,8 +292,9 @@ Growth Operations Lead role from Sep 2022 and the separate Community & Customer 
 from May 2022. Concurrent calendar time is counted once. The broader 7+ years spans product, operations,
 marketing, growth, community management, customer experience, and trading.
 
-The public education entry lists the B.Sc.Ed. in Mathematics and Education, University of Lagos,
-and Second Class Upper. It does not publish a graduation date or CGPA.
+The Portfolio Education section and structured profile list the B.Sc.Ed. in Mathematics and Education,
+University of Lagos, and Second Class Upper. Both résumé PDFs and the dedicated Community résumé
+browser view omit the institution, graduation date and CGPA.
 
 ## Licence
 

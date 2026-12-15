@@ -17,22 +17,22 @@ LINKS = {
 }
 REQUIRED = [
     "OLAMIDE OLANIPEKUN", "WEB3 COMMUNITY MANAGER", "CUSTOMER SUPPORT", "CX", "7+ years",
-    "YNX", "Apr 2025", "May 2026", "Built and owned the YNX community from scratch",
+    "YNX", "Apr 2025", "May 2026", "Product Manager | Growth Lead", "Built and owned the YNX community from scratch",
     "Sourced moderators", "marketing talent", "developers",
     "Deserialise.xyz", "Apr 2024", "May 2025", "Eclipse chain launch", "Asia",
     "$30M+", "40% activation improvement", "wider team",
-    "Product Manager & Growth Operations Lead", "Sep 2022", "Dec 2023",
+    "Product Manager", "Sep 2022", "Dec 2023", "Product Manager & Growth Operations Lead",
     "Community & Customer Support Specialist", "May 2022",
     "5,000 members", "six-person Discord and Telegram team",
     "two-person website support team", "5-15-minute response times",
     "Gotabit", "Feb 2021", "Oct 2022",
     "Betboom", "Jan 2020", "Sep 2021", "50,000 members", "5-7 minutes",
-    "University of Lagos", "B.Sc.Ed., Mathematics and Education", "Second Class Upper",
+    "B.Sc.Ed., Mathematics and Education", "Second Class Upper",
     "Zendesk", "Discord", "Telegram", "weekly reports",
 ]
 EXCLUDED = [
     "flux.fx05@gmail.com", "Lagos, Nigeria", "$39M", "39M+",
-    "50% reduction in operational bottlenecks", "community ownership at Deserialise",
+    "50% reduction in operational bottlenecks", "community ownership at Deserialise", "University of Lagos", "Product Manager & Growth Lead",
     "CGPA", "Completed 2026", "3.8/5",
 ]
 

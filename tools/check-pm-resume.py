@@ -18,22 +18,22 @@ LINKS = {
 REQUIRED = [
     "OLAMIDE OLANIPEKUN", "TECHNICAL PRODUCT MANAGER",
     "4+ years of hands-on product and project management", "7+ years", "$30M+", "40%", "30%",
-    "YNX", "Apr 2025", "May 2026", "Product Manager & Growth Lead",
+    "YNX", "Apr 2025", "May 2026", "Product Manager | Growth Lead",
     "Dextopus", "Aug 2025", "Feb 2026",
     "Deserialise.xyz", "Apr 2024", "May 2025", "Eclipse chain launch", "Asia",
     "largest user region", "activation improvement",
     "Debonk Bot", "eight-person team",
-    "Limitless Prop Firm", "Sep 2022", "Dec 2023", "5,000 members",
+    "Limitless Prop Firm", "May 2022", "Sep 2022", "Dec 2023", "Product Manager & Growth Operations Lead title began Sep 2022", "5,000 members",
     "six-person community team", "two-person website-support team",
     "Betboom", "Jan 2020", "Sep 2021", "50,000 members",
     "FortaFlow", "SYNODOS", "SPATIUM", "Capstone",
     "no live order execution", "synthetic markets", "market-data rights",
-    "University of Lagos", "B.Sc. (Ed.), Mathematics and Education", "Second Class Upper",
+    "B.Sc. (Ed.), Mathematics and Education", "Second Class Upper",
 ]
 EXCLUDED = [
     "flux.fx05@gmail.com", "Lagos, Nigeria", "$39M", "39M+",
     "Build is paused", "build paused", "coding/build work is currently paused",
-    "Community & Customer Support Specialist", "CGPA", "50% reduction",
+    "Community & Customer Support Specialist", "University of Lagos", "Dextopus | Web3 product", "Product Manager & Growth Lead", "CGPA", "50% reduction",
 ]
 
 def inspect(path: Path) -> str:
@@ -77,7 +77,7 @@ def inspect(path: Path) -> str:
     if stale:
         raise SystemExit("FAIL: PM résumé contains stale/private content: " + "; ".join(stale))
     page2 = texts[1].casefold()
-    if "product manager & team lead" not in page2[:600] or "debonk bot" not in page2[:600]:
+    if "product manager | team lead" not in page2[:600] or "debonk bot" not in page2[:600]:
         raise SystemExit("FAIL: page two should begin with the Debonk experience continuation")
     if text.casefold().count("deserialise.xyz") != 1:
         raise SystemExit("FAIL: Deserialise experience must appear once")

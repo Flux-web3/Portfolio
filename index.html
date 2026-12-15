@@ -51,6 +51,11 @@
   "jobTitle": "Technical Product Manager and Product Builder",
   "description": "Technical product manager and product builder translating customer and business needs into product requirements, system decisions, integrations and delivery across fintech and trading products.",
   "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Lagos",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
+  },
   "email": "flux.fx05@gmail.com",
   "sameAs": [
     "https://github.com/Flux-web3",
@@ -60,11 +65,6 @@
   ],
   "knowsAbout": ["Product Management","Project Management","Product Strategy","Product Operations","Growth Marketing","Community Management","Customer Support","Customer Experience","Discord","Telegram","Zendesk","Product Analytics","SQL","Automation","Fintech","Trading","Web3"],
   "hasOccupation": { "@type": "Occupation", "name": "Technical Product Manager and Product Builder" },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "University of Lagos",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
-  },
   "hasCredential": [
     { "@type": "EducationalOccupationalCredential", "name": "Introduction to SQL", "credentialCategory": "Certificate", "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/d2b403c9775c6f044933a0f0c04b995599f52745", "recognizedBy": { "@type": "Organization", "name": "DataCamp" } },
     { "@type": "EducationalOccupationalCredential", "name": "Intermediate SQL", "credentialCategory": "Certificate", "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/639e3d23f56331e4778550bfe3a969aad4971fcc", "recognizedBy": { "@type": "Organization", "name": "DataCamp" } },
@@ -1114,7 +1114,7 @@ const EXPERIENCE = [
     also:'Community & Customer support specialist · May 2022 – Dec 2023',
     resumeWhen:'May 2022 – Dec 2023',
     engagement:'Contract', mode:null,
-    summary:'Worked across product management, growth strategy, community infrastructure, and operational execution for a prop trading business, focusing on user engagement, activation, retention, and the overall customer experience.',
+    summary:'The broader employer engagement ran May 2022 – Dec 2023; the Product Manager & Growth Operations Lead title began in September 2022, alongside a concurrent community and customer-support appointment.',
     detail:[
       'Managed growth-focused product initiatives, identifying opportunities to improve user journeys, engagement, and operational efficiency.',
       'Translated user feedback, community insights, and operational challenges into product improvement opportunities.',
@@ -2535,8 +2535,7 @@ const Resume = () => `
             <p class="lede mt-s">${PROFILE.title}</p>
             <p class="sm mt-xs">${PROFILE.pmYears} years hands-on product/project management within ${PROFILE.totalYears} years across growth marketing, community, operations, customer experience and trading</p>
             <p class="sm mt-s">Choose the résumé version that best matches the role.</p>
-            <p class="sm">${PROFILE.location} · ${PROFILE.availability}</p>
-            <p class="sm mt-xs"><a class="tlink" style="font-size:var(--fs-sm)" href="${SOCIALS.email.url}">${SOCIALS.email.value}</a></p>
+            <p class="sm">${PROFILE.availability}</p>
           </div>
           <div class="btns noprint" style="flex-direction:column;align-items:flex-start">
             ${PROFILE.resumeReady?`<a class="btn btn-p" href="${PROFILE.resumeFile}" download>Download Product Manager résumé${ICON.down()}</a>`:''}
@@ -2581,7 +2580,7 @@ const Resume = () => `
                       : `<span class="tl-when" title="No dates supplied for this engagement">dates not listed</span>`}
                   </div>
                   ${/* Meta before `also` — see the note in ExperienceTimeline. */''}
-                  <p class="tl-role mb-xs">${e.role}${[e.engagement,e.mode].filter(Boolean).length?`<span class="tl-meta">${[e.engagement,e.mode].filter(Boolean).join(' · ')}</span>`:''}</p>
+                  <p class="tl-role mb-xs">${e.role}${e.engagement?`<span class="tl-meta">${e.engagement}</span>`:''}</p>
                   <p class="body" style="font-size:var(--fs-sm)">${e.summary}</p>
                   ${/* These were <li class="cv-li"> — full accent-dashed bullets.
                        But `focus` holds one-to-three-word tags ("Retention",
@@ -2708,7 +2707,6 @@ const Resume = () => `
             <div class="cv-when">Education</div>
             <div>
               <p class="h3" style="color:var(--text)">${EDUCATION.degree}</p>
-              <p class="sm" style="margin-top:6px">${EDUCATION.school} — ${EDUCATION.where}</p>
               <p class="sm">${EDUCATION.classification}</p>
             </div>
           </div>

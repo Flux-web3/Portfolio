@@ -92,21 +92,20 @@ def og():
     mark(d, W - 148, 78, 62)
 
     d.ellipse([x, 100, x + 9, 109], fill=ACCENT)
-    tracked(d, (x + 22, 96), "PRODUCT MANAGER  ·  PRODUCT BUILDER",
-            f_mono(16), ACCENT, track=0.9)
+    tracked(d, (x + 22, 96), "TECHNICAL PRODUCT MANAGER  ·  PRODUCT BUILDER",
+            f_mono(14), ACCENT, track=0.55)
 
-    d.text((x, 178), "I build products", font=f_bold(70), fill=TEXT)
-    d.text((x, 258), "from ambiguity to impact.", font=f_bold(70), fill=TEXT)
+    d.text((x, 178), "Technical Product Manager", font=f_bold(61), fill=TEXT)
+    d.text((x, 258), "& Product Builder.", font=f_bold(67), fill=TEXT)
 
-    d.text((x, 350), "4+ years product management  ·  7+ years broader experience",
-           font=f_sans(23), fill=TEXT2)
+    d.text((x, 350), "Product requirements  ·  Systems & integrations  ·  Delivery",
+           font=f_sans(21), fill=TEXT2)
 
     # Axis motif. The headline already says ambiguity -> impact, so the diagram
     # labels the five surfaces instead of repeating it.
     ax, ay, aw, rise = x + 22, 470, W - x - 140, 56
     n = 5
     pts = [(ax + (aw / (n - 1)) * i, ay - (rise / (n - 1)) * i) for i in range(n)]
-    d.line([(ax - 22, ay + 30), (ax + aw + 22, ay + 30)], fill=LINE_SOFT, width=1)
 
     edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(edge).line(pts, fill=ACCENT + (135,), width=2, joint="curve")
@@ -127,7 +126,6 @@ def og():
 
     nm, fn = "Olamide Olanipekun", f_sans(22)
     d.text((x, H - 92), nm, font=fn, fill=TEXT)
-    d.text((x + tw(d, nm, fn) + 18, H - 89), "Flux", font=f_mono(15), fill=FAINT)
     return im
 
 

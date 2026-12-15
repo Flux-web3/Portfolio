@@ -180,7 +180,7 @@ story.append(P(
     "<b>Technical:</b> APIs, integrations, architecture, wireframes, prototypes and AI-assisted development.", "Skill"))
 
 story.extend(section("Professional Experience"))
-story.extend(role("Product Manager & Growth Lead", "YNX", "Apr 2025 - May 2026", "",
+story.extend(role("Product Manager | Growth Lead", "YNX", "Apr 2025 - May 2026", "",
     "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch, then sourced moderators, marketing talent and developers for operations, growth and product delivery.",
     [
         "Led the MVP workstream from requirements and prioritised backlog through engineering delivery and launch; partnered with founders on product direction, roadmap and opportunity decisions.",
@@ -188,13 +188,13 @@ story.extend(role("Product Manager & Growth Lead", "YNX", "Apr 2025 - May 2026",
         "Coordinated sprint planning, dependencies, testing and launch readiness across engineering, operations and growth; market research and process improvements contributed to a <b>30% reduction in workflow bottlenecks</b>.",
         "Supported grants and fundraising initiatives while sourcing moderators, marketing talent and developers for community, growth and product delivery."
     ]))
-story.extend(role("Product Manager", "Dextopus | Web3 product", "Aug 2025 - Feb 2026", "",
-    "Translated business, partner and user needs into product requirements and delivery priorities for a Web3 product team.",
+story.extend(role("Product Manager", "Dextopus", "Aug 2025 - Feb 2026", "",
+    "Translated business, partner and user needs into product requirements and delivery priorities for a fintech product team.",
     [
         "Produced user flows, wireframes and prototypes; clarified implementation trade-offs with developers and aligned requirements across technical and business contributors.",
         "Reviewed end-to-end workflows and usability, incorporating partner and user feedback into iterative product improvements."
     ]))
-story.extend(role("Product Manager & Growth Operations Lead", "Deserialise.xyz | Web3 swap aggregator", "Apr 2024 - May 2025", "",
+story.extend(role("Product Manager", "Deserialise.xyz | Web3 swap aggregator", "Apr 2024 - May 2025", "",
     "Led product and ecosystem operations for a best-price digital-asset swap aggregator. The wider team processed <b>$30M+ in platform volume within roughly six months</b>.",
     [
         "Positioned the product around the <b>Eclipse chain launch</b> and focused initial go-to-market on Asia, which became its largest user region.",
@@ -204,14 +204,14 @@ story.extend(role("Product Manager & Growth Operations Lead", "Deserialise.xyz |
 
 # Page two continues with earlier and project-based experience.
 story.extend(section("Professional Experience (Continued)"))
-story.extend(role("Product Manager & Team Lead", "Debonk Bot", "Jun 2025 - Jan 2026", "",
+story.extend(role("Product Manager | Team Lead", "Debonk Bot", "Jun 2025 - Jan 2026", "",
     "Led product planning and team execution for a Web3 bot project.",
     [
         "Led an eight-person team, mapping bot user journeys and creating wireframes, design references and prototypes.",
         "Translated product needs into structured tasks, delivery priorities and clear contributor responsibilities."
     ]))
-story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "Sep 2022 - Dec 2023", "",
-    "Led community and growth operations informed by member feedback and day-to-day user needs.",
+story.extend(role("Product Manager & Growth Operations Lead", "Limitless Prop Firm", "May 2022 - Dec 2023", "",
+    "The broader employer engagement ran May 2022-Dec 2023; the Product Manager & Growth Operations Lead title began Sep 2022, alongside a concurrent community and customer-support appointment.",
     [
         "Built Discord and Telegram communities beyond <b>5,000 members</b> through onboarding, moderation, announcements and engagement campaigns.",
         "Coordinated a six-person community team and a separate two-person website-support team; introduced Zendesk ticketing, triage and escalation workflows with approximately <b>5-15-minute response times</b>.",
@@ -254,7 +254,7 @@ story.append(P(
     "<b>AI &amp; communications:</b> Claude, ChatGPT, Claude Code, Discord and Telegram.", "Skill"))
 
 story.extend(section("Education &amp; Professional Development"))
-story.append(P("<b>B.Sc. (Ed.), Mathematics and Education</b> | University of Lagos | <b>Second Class Upper</b>"))
+story.append(P("<b>B.Sc. (Ed.), Mathematics and Education</b> | <b>Second Class Upper</b>"))
 story.append(P(
     "Professional learning: Introduction to SQL; Intermediate SQL; Joining Data in SQL; Data Manipulation in SQL; "
     "PostgreSQL Summary Statistics and Window Functions; Introduction to Data; Introduction to Data Literacy; "
