@@ -292,8 +292,9 @@ Growth Operations Lead role from Sep 2022 and the separate Community & Customer 
 from May 2022. Concurrent calendar time is counted once. The broader 7+ years spans product, operations,
 marketing, growth, community management, customer experience, and trading.
 
-The public education entry lists the B.Sc.Ed. in Mathematics and Education and Second Class Upper.
-The institution, graduation date and CGPA are not published.
+The Portfolio Education section and structured profile list the B.Sc.Ed. in Mathematics and Education,
+University of Lagos, and Second Class Upper. Both résumé PDFs and the dedicated Community résumé
+browser view omit the institution, graduation date and CGPA.
 
 ## Licence
 
