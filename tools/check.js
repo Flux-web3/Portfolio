@@ -289,12 +289,14 @@ const communityResumeHtmlSource = fs.readFileSync(communityPage, 'utf8');
 const resumeEducationSources = [pmEducationSource, communityEducationSource, communityResumeHtmlSource].join('\n');
 if (/University of Lagos/i.test(resumeEducationSources))
   fail('The institution name must be omitted from résumé PDFs and résumé browser view');
-if (/CGPA|Completed\s+20\d{2}|3\.8\/5/i.test(publicEducationSources))
-  fail('Public education content must not include a CGPA or graduation date');
+if (/CGPA|Completed\s+20\d{2}|3\.8\/5/i.test(resumeEducationSources))
+  fail('Résumé education content must not include a CGPA or graduation date');
 if (!communityEducationSource.includes('Second Class Upper') ||
     !pmEducationSource.includes('Second Class Upper') ||
-    !cmEducationSource.includes('Second Class Upper'))
+    !communityResumeHtmlSource.includes('Second Class Upper'))
   fail('Second Class Upper must be retained in both résumé PDF sources and the HTML fallback');
+if (rendered.Resume.includes('University of Lagos'))
+  fail('The Portfolio résumé page must omit the institution even though the Portfolio Education section displays it');
 if (!html.includes("name:'Capstone', category:'Travel planning'"))
   fail('The travel-planning case study must be labelled simply Capstone');
 if (!html.includes('itinerary drafts use seeded templates rather than a live AI model'))
