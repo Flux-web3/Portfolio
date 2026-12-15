@@ -51,6 +51,11 @@
   "jobTitle": "Technical Product Manager and Product Builder",
   "description": "Technical product manager and product builder translating customer and business needs into product requirements, system decisions, integrations and delivery across fintech and trading products.",
   "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Lagos",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
+  },
   "email": "flux.fx05@gmail.com",
   "sameAs": [
     "https://github.com/Flux-web3",
@@ -1010,6 +1015,8 @@ const COMMUNITY_HIGHLIGHTS = [
    graduation year unless the owner explicitly requests it. */
 const EDUCATION = {
   degree:'B.Sc.Ed — Mathematics and Education',
+  school:'University of Lagos',
+  where:'Lagos, Nigeria',
   classification:'Second Class Upper'
 };
 
@@ -2108,6 +2115,7 @@ const Experience = () => `
         <div class="panel" style="margin-top:30px">
           <p class="mono">Education</p>
           <p class="h3" style="margin-top:12px;color:var(--text)">${EDUCATION.degree}</p>
+          <p class="sm" style="margin-top:8px">${EDUCATION.school} — ${EDUCATION.where}</p>
           <p class="sm">${EDUCATION.classification}</p>
           <p class="sm mt-s" style="max-width:56ch">A maths background is the quieter reason the analytics side of this work comes easily.</p>
         </div>
