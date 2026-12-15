@@ -92,14 +92,14 @@ def og():
     mark(d, W - 148, 78, 62)
 
     d.ellipse([x, 100, x + 9, 109], fill=ACCENT)
-    tracked(d, (x + 22, 96), "PRODUCT MANAGER  ·  PRODUCT BUILDER",
-            f_mono(16), ACCENT, track=0.9)
+    tracked(d, (x + 22, 96), "TECHNICAL PRODUCT MANAGER  ·  PRODUCT BUILDER",
+            f_mono(14), ACCENT, track=0.55)
 
-    d.text((x, 178), "I build products", font=f_bold(70), fill=TEXT)
-    d.text((x, 258), "from ambiguity to impact.", font=f_bold(70), fill=TEXT)
+    d.text((x, 178), "Technical Product Manager", font=f_bold(61), fill=TEXT)
+    d.text((x, 258), "& Product Builder.", font=f_bold(67), fill=TEXT)
 
-    d.text((x, 350), "4+ years product management  ·  7+ years broader experience",
-           font=f_sans(23), fill=TEXT2)
+    d.text((x, 350), "Product requirements  ·  Systems & integrations  ·  Delivery",
+           font=f_sans(21), fill=TEXT2)
 
     # Axis motif. The headline already says ambiguity -> impact, so the diagram
     # labels the five surfaces instead of repeating it.
