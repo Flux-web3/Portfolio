@@ -150,14 +150,14 @@ skill_table.setStyle(TableStyle([
 story.append(skill_table)
 
 story.extend(section("Professional Experience"))
-story.extend(role("Product Manager & Growth Lead", "YNX", "Apr 2025 - May 2026",
+story.extend(role("Product Manager | Growth Lead", "YNX", "Apr 2025 - May 2026",
     "Led product development and growth from discovery through launch. Built and owned the YNX community from scratch.",
     [
         "Built and owned the community from the ground up, shaping member engagement and feedback loops alongside product and growth work.",
         "Sourced moderators to support community operations, and sourced marketing talent and developers for growth initiatives and product delivery.",
         "Worked with founders and cross-functional contributors on product direction, launch readiness and operational priorities."
     ]))
-story.extend(role("Product Manager & Growth Operations Lead", "Deserialise.xyz", "Apr 2024 - May 2025",
+story.extend(role("Product Manager", "Deserialise.xyz", "Apr 2024 - May 2025",
     "Supported product and ecosystem operations for a best-price Web3 swap aggregator. Initial go-to-market focused on Asia, which became the product's largest user region.",
     [
         "Supported go-to-market positioning around the <b>Eclipse chain launch</b> and early ecosystem engagement, targeting Asian users.",
@@ -202,7 +202,7 @@ story.append(p("<b>Social &amp; content:</b> X/Twitter, LinkedIn, Buffer and Can
 story.append(p("<b>AI &amp; productivity:</b> Claude, ChatGPT and Notion."))
 story.append(p("<b>Team collaboration:</b> Trello, Slack and Google Workspace."))
 story.extend(section("Education"))
-story.append(p("<b>B.Sc.Ed., Mathematics and Education</b> | University of Lagos | <b>Second Class Upper</b>"))
+story.append(p("<b>B.Sc.Ed., Mathematics and Education</b> | <b>Second Class Upper</b>"))
 
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print(f"Wrote {OUT}")
