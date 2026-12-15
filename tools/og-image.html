@@ -112,8 +112,6 @@ function drawOG(cv){
 
   // axis motif: ambiguity -> impact
   const ax = x, ay = 470, aw = W - x - 96, rise = 54;
-  g.strokeStyle = C.line; g.lineWidth = 1;
-  g.beginPath(); g.moveTo(ax, ay+34); g.lineTo(ax+aw, ay+34); g.stroke();
 
   const nodes = 5;
   const pts = [];
@@ -156,10 +154,6 @@ function drawOG(cv){
   g.font = '500 22px ' + SANS;
   const nm = 'Olamide Olanipekun';
   g.fillText(nm, x, H - 74);
-  const nmW = g.measureText(nm).width;
-  g.fillStyle = C.faint;
-  g.font = '400 15px ' + MONO;
-  g.fillText('Flux', x + nmW + 18, H - 74);
 
   // monogram, bottom right
   drawMark(g, W - 148, H - 148, 64, false);
