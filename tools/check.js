@@ -278,16 +278,17 @@ if (!sitemapText.includes('<lastmod>2026-12-15</lastmod>'))
 
 /* --- cross-file factual and résumé consistency --------------------------- */
 if (!html.includes("degree:'B.Sc.Ed — Mathematics and Education'") ||
+    !html.includes("school:'University of Lagos'") ||
     !html.includes("classification:'Second Class Upper'") ||
-    html.includes("school:'University of Lagos'"))
-  fail('Education must retain the B.Sc.Ed. qualification and Second Class Upper without publishing an institution');
+    !html.includes('${EDUCATION.school} — ${EDUCATION.where}') ||
+    !html.includes('"name": "University of Lagos"'))
+  fail('Portfolio Education must retain University of Lagos, the B.Sc.Ed. qualification and Second Class Upper');
 const pmEducationSource = fs.readFileSync(path.join(__dirname, 'build-pm-resume.py'), 'utf8');
-const cmEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
 const communityEducationSource = fs.readFileSync(path.join(__dirname, 'build-community-resume.py'), 'utf8');
 const communityResumeHtmlSource = fs.readFileSync(communityPage, 'utf8');
-const publicEducationSources = [html, pmEducationSource, cmEducationSource, communityEducationSource, communityResumeHtmlSource].join('\n');
-if (/University of Lagos/i.test(publicEducationSources))
-  fail('The institution name must not appear in public site or résumé source files');
+const resumeEducationSources = [pmEducationSource, communityEducationSource, communityResumeHtmlSource].join('\n');
+if (/University of Lagos/i.test(resumeEducationSources))
+  fail('The institution name must be omitted from résumé PDFs and résumé browser view');
 if (/CGPA|Completed\s+20\d{2}|3\.8\/5/i.test(publicEducationSources))
   fail('Public education content must not include a CGPA or graduation date');
 if (!communityEducationSource.includes('Second Class Upper') ||
